@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หน่วยที่ 5 การออกแบบและสร้างองค์ประกอบกราฟิกสำหรับงานเกม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--ink:#1b1b22;--mute:#5a5a66;--card:#fff;--line:#1b1b22;--red:#e1261c;--blue:#1d4fd7;--yel:#ffc928;--grn:#12906a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a;--grn:#37c79a}}
+:root[data-theme="dark"]{--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a;--grn:#37c79a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:4px solid var(--line);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:48px 22px}
+.hero .unit{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;font-weight:600;padding:4px 16px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:34em}
+.art svg{width:100%;height:auto;display:block;border:4px solid var(--line);border-radius:8px}
+.btn{display:inline-block;margin-top:20px;background:var(--red);color:#fff;text-decoration:none;font-family:Prompt;font-weight:600;font-size:18px;padding:10px 26px;border:3px solid var(--line);border-radius:99px;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.cta{text-align:center;margin-top:24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--line);z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-family:Prompt;font-size:15px;padding:2px 12px;border:2px solid var(--line);border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--yel);color:#1b1b22;outline:none}
+section{padding:54px 0 8px}
+section h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+section h2 b{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:22px;border-radius:50%}
+.s2 h2 b,.s4 h2 b{background:var(--red)}.s3 h2 b,.s5 h2 b{background:var(--yel);color:#1b1b22}
+p{margin:0 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{background:var(--card);border:2px solid var(--line);padding:18px 20px;border-radius:6px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{font-size:16.5px;color:var(--mute);margin:0}
+.note{border-left:8px solid var(--yel);background:var(--card);padding:14px 20px;margin:20px 0}
+ul{padding-left:1.2em;margin:0 0 14px}li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);font-size:16.5px}
+th,td{border:2px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-family:Prompt}
+.scroll{overflow-x:auto}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px;margin:20px 0}
+.screen{background:#1d2750;border:3px solid var(--line);border-radius:8px;padding:14px;color:#fff;font-family:Prompt}
+.hudrow{display:flex;align-items:center;gap:10px;font-size:15px}
+.bar{flex:1;height:18px;background:#0c1228;border:2px solid #fff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#37c79a;transition:width .3s,background .3s}
+.bar.low i{background:#ff4a3d}
+.coin{margin-left:auto;background:#ffc928;color:#1b1b22;border-radius:99px;padding:0 12px;font-weight:600;font-size:15px}
+.msg{min-height:3.4em;text-align:center;margin-top:12px;font-size:16px;line-height:1.5;padding-top:10px}
+.pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pad button,.play{font-family:Prompt;font-weight:600;font-size:15px;min-height:44px;padding:4px 16px;border-radius:12px;border:3px solid var(--line);background:var(--yel);color:#1b1b22;cursor:pointer}
+.pad button:nth-child(1){background:var(--red);color:#fff}
+.pad button:focus-visible,.play:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sprite{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px;margin:20px 0}
+.sprite svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:6px}
+.la,.lb{opacity:0}.la{opacity:1}
+.run .la{animation:fa .6s steps(1,end) infinite}.run .lb{animation:fb .6s steps(1,end) infinite}.run .bd{animation:bob .6s steps(1,end) infinite}
+@keyframes fa{0%{opacity:1}50%{opacity:0}}
+@keyframes fb{0%{opacity:0}50%{opacity:1}}
+@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);padding:12px 18px 12px 62px;position:relative;border-radius:6px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:Prompt;font-weight:600;display:grid;place-items:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:Prompt;font-weight:600}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:64px;background:var(--ink);color:var(--bg);text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-bottom,0px));font-family:Prompt;font-weight:600;font-size:18px;border-top:8px solid var(--yel)}
+@media (max-width:720px){.hero,.lab,.sprite{grid-template-columns:1fr}.sprite svg{max-width:200px;margin:0 auto}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="unit">หน่วยที่ 5</span>
+   <h1>หน่วยที่ 5 การออกแบบและสร้างองค์ประกอบกราฟิกสำหรับงานเกม</h1>
+   <p>เกมหนึ่งเกมประกอบด้วยกราฟิกหลายชนิด ทั้งตัวละคร ฉาก ไอเทม ปุ่ม และเอฟเฟกต์ เรียนรู้การเลือกสไตล์ภาพ ออกแบบส่วนต่อประสานผู้เล่น สร้างสไปรต์ และเตรียมไฟล์ให้พร้อมใช้ในเกม</p>
+    </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#1d2750"/><rect x="16" y="14" width="150" height="16" rx="8" fill="#0c1228" stroke="#fff" stroke-width="2"/><rect x="18" y="16" width="100" height="12" rx="6" fill="#37c79a"/><circle cx="340" cy="22" r="11" fill="#ffc928" stroke="#1b1b22" stroke-width="2"/><text x="318" y="27" text-anchor="end" font-family="Prompt,sans-serif" font-weight="600" font-size="15" fill="#fff">x 12</text><circle cx="320" cy="70" r="26" fill="#f2f0ea" opacity=".9"/><rect x="0" y="206" width="400" height="54" fill="#2e7d4f"/><rect x="0" y="206" width="400" height="8" fill="#4aa36a"/><rect x="230" y="150" width="110" height="16" fill="#8a5a2b" stroke="#1b1b22" stroke-width="3"/><circle cx="262" cy="132" r="9" fill="#ffc928" stroke="#1b1b22" stroke-width="2"/><circle cx="290" cy="132" r="9" fill="#ffc928" stroke="#1b1b22" stroke-width="2"/><rect x="82" y="150" width="46" height="50" rx="8" fill="#1d4fd7" stroke="#1b1b22" stroke-width="4"/><circle cx="105" cy="128" r="26" fill="#ffc928" stroke="#1b1b22" stroke-width="4"/><circle cx="96" cy="124" r="4" fill="#1b1b22"/><circle cx="114" cy="124" r="4" fill="#1b1b22"/><path d="M88 108 L100 90 L112 106Z" fill="#e1261c" stroke="#1b1b22" stroke-width="3"/><rect x="88" y="198" width="14" height="10" fill="#e1261c"/><rect x="110" y="198" width="14" height="10" fill="#e1261c"/><circle cx="46" cy="232" r="22" fill="#6b2fa0" stroke="#fff" stroke-width="3"/><circle cx="360" cy="232" r="22" fill="#e1261c" stroke="#fff" stroke-width="3"/></svg>
+  </div>
+ </div>
+</header>
+<nav aria-label="สารบัญ"><div class="wrap">
+ <a href="#meaning">ความสำคัญ</a><a href="#elements">องค์ประกอบเกม</a><a href="#style">สไตล์ภาพ</a><a href="#ui">UI และ HUD</a><a href="#sprite">สไปรต์</a><a href="#tech">ข้อกำหนดไฟล์</a><a href="#process">ขั้นตอน</a><a href="#rights">ลิขสิทธิ์</a><a href="#quiz">ทบทวน</a>
+</div></nav>
+
+<main class="wrap">
+<section id="meaning" class="s1">
+ <h2><b>1</b>ความสำคัญของกราฟิกในเกม</h2>
+ <p>กราฟิกเกมคือภาพทุกอย่างที่ผู้เล่นเห็นบนหน้าจอ ทำหน้าที่ทั้งสร้างความสวยงามและช่วยให้ผู้เล่นเข้าใจว่าต้องทำอะไรต่อ</p>
+ <div class="grid">
+  <div class="card"><h3>สื่อสารข้อมูล</h3><p>บอกผู้เล่นว่ามีพลังเหลือเท่าไร อะไรเก็บได้ อะไรอันตราย</p></div>
+  <div class="card"><h3>สร้างอัตลักษณ์</h3><p>สไตล์ภาพและสีทำให้เกมจดจำง่ายและแตกต่างจากเกมอื่น</p></div>
+  <div class="card"><h3>เล่าเรื่องและสร้างอารมณ์</h3><p>ตัวละคร ฉาก และเอฟเฟกต์ ทำให้ผู้เล่นรู้สึกตื่นเต้น ผ่อนคลาย หรือหวาดกลัว</p></div>
+  <div class="card"><h3>ช่วยให้เล่นง่าย</h3><p>กราฟิกที่ชัดเจนทำให้ผู้เล่นเข้าใจเกมได้เร็วโดยไม่ต้องอ่านคู่มือ</p></div>
+ </div>
+</section>
+
+<section id="elements" class="s2">
+ <h2><b>2</b>องค์ประกอบกราฟิกในเกม</h2>
+ <div class="scroll"><table>
+  <tr><th>องค์ประกอบ</th><th>ตัวอย่าง</th><th>ข้อควรคำนึง</th></tr>
+  <tr><td>ตัวละคร</td><td>ผู้เล่น ศัตรู ตัวละครประกอบ</td><td>ซิลลูเอตชัด ผู้เล่นแยกมิตรและศัตรูได้ทันที</td></tr>
+  <tr><td>ฉากและพื้นหลัง</td><td>ท้องฟ้า ภูเขา พื้นดิน แพลตฟอร์ม</td><td>แบ่งระยะภาพ ไม่แย่งความเด่นจากตัวละคร</td></tr>
+  <tr><td>ไอเทมและอุปกรณ์</td><td>เหรียญ ยา อาวุธ กุญแจ หีบสมบัติ</td><td>รูปทรงเรียบง่าย สีสะดุดตา เก็บได้ชัดเจน</td></tr>
+  <tr><td>ส่วนต่อประสานผู้เล่น (UI)</td><td>แถบพลัง ปุ่ม เมนู คะแนน</td><td>อ่านง่าย สม่ำเสมอ ไม่บังเกม</td></tr>
+  <tr><td>ไอคอน</td><td>สัญลักษณ์ทักษะ ไอเทมในกระเป๋า</td><td>เข้าใจได้โดยไม่ต้องอ่านคำอธิบาย</td></tr>
+  <tr><td>เอฟเฟกต์ภาพ (VFX)</td><td>ระเบิด ประกาย ควัน เวทมนตร์</td><td>บอกผลของการกระทำ แต่ไม่ควรบังสายตา</td></tr>
+  <tr><td>โลโก้ ปก และหน้าจอเปิด</td><td>ชื่อเกม ปกเกม หน้าเมนูหลัก</td><td>สื่อสไตล์และอารมณ์ของเกมตั้งแต่แรกเห็น</td></tr>
+ </table></div>
+</section>
+
+<section id="style" class="s3">
+ <h2><b>3</b>สไตล์ภาพของเกม</h2>
+ <p>ก่อนสร้างกราฟิก ต้องเลือกสไตล์ภาพให้เหมาะกับเนื้อหา กลุ่มผู้เล่น และทีมงาน แล้วใช้สไตล์เดียวกันทั้งเกม</p>
+ <div class="grid">
+  <div class="card"><h3>พิกเซลอาร์ต</h3><p>ภาพจากจุดสี่เหลี่ยมเล็ก ๆ ให้ความรู้สึกย้อนยุค ไฟล์เล็ก เหมาะกับทีมเล็กและเกม 2 มิติ</p></div>
+  <div class="card"><h3>เวกเตอร์แบบแบน (Flat)</h3><p>รูปทรงเรียบ สีเรียบ ขอบคม ขยายได้ไม่แตก เหมาะกับเกมมือถือและเกมการศึกษา</p></div>
+  <div class="card"><h3>การ์ตูนวาดมือ</h3><p>มีเส้นและสีสันสดใส เป็นเอกลักษณ์ เหมาะกับเกมผจญภัยและเกมเด็ก</p></div>
+  <div class="card"><h3>โลว์โพลี (Low Poly) 3 มิติ</h3><p>โมเดล 3 มิติที่ใช้หน้าตัดน้อย ดูเรียบง่าย ทำงานเร็ว เหมาะกับเกมมือถือ</p></div>
+  <div class="card"><h3>สมจริง (Realistic)</h3><p>รายละเอียดสูง แสงเงาซับซ้อน ต้องใช้ทรัพยากรและเวลาในการสร้างมาก</p></div>
+ </div>
+ <div class="note"><b>หลักเลือกสไตล์:</b> เลือกสไตล์ที่ทีมทำได้จริงภายในเวลาที่มี และต้องสอดคล้องกับอารมณ์ของเกม ไม่จำเป็นต้องสมจริงที่สุดจึงจะดี</div>
+</section>
+
+<section id="ui" class="s4">
+ <h2><b>4</b>การออกแบบ UI และ HUD ของเกม</h2>
+ <p>UI (User Interface) คือส่วนที่ผู้เล่นใช้โต้ตอบ เช่น ปุ่มและเมนู ส่วน HUD (Heads-Up Display) คือข้อมูลที่แสดงขณะเล่น เช่น แถบพลัง คะแนน และเหรียญ</p>
+ <ul>
+  <li><b>อ่านง่ายทันที:</b> ใช้ตัวอักษรใหญ่พอ ตัดกับพื้นหลังชัดเจน และไม่ใช้ลวดลายรบกวนตัวหนังสือ</li>
+  <li><b>สม่ำเสมอ:</b> ปุ่ม สี และไอคอนของฟังก์ชันเดียวกันต้องหน้าตาเหมือนกันทั้งเกม</li>
+  <li><b>ให้ผลตอบกลับ (Feedback):</b> เมื่อผู้เล่นทำอะไร ต้องเห็นผลทันที เช่น แถบพลังลด ปุ่มเปลี่ยนสี มีเอฟเฟกต์</li>
+  <li><b>ไม่บังการเล่น:</b> วางข้อมูลที่ขอบจอ เว้นกลางจอให้ฉากและตัวละคร</li>
+  <li><b>ปุ่มกดได้ง่าย:</b> ในเกมมือถือ ปุ่มควรใหญ่พอให้นิ้วกด (อย่างน้อยประมาณ 44 พิกเซล) และเว้นระยะห่างระหว่างปุ่ม</li>
+  <li><b>ไม่ใช้สีเพียงอย่างเดียวสื่อความหมาย:</b> เพื่อผู้เล่นที่แยกสีได้ยาก ควรมีรูปทรงหรือข้อความประกอบ</li>
+ </ul>
+ <p>ลองเล่น HUD ตัวอย่างด้านล่าง แล้วสังเกตผลตอบกลับของแต่ละปุ่ม</p>
+ <div class="lab">
+  <div class="screen">
+   <div class="hudrow"><span>พลัง</span><div class="bar" id="bar"><i id="hp"></i></div><span class="coin">เหรียญ <span id="cn">0</span></span></div>
+   <div class="msg" id="ms" role="status" aria-live="polite">กดปุ่มเพื่อทดลอง</div>
+  </div>
+  <div class="pad"><button type="button" data-a="hit">โดนโจมตี</button><button type="button" data-a="heal">ฟื้นพลัง</button><button type="button" data-a="coin">เก็บเหรียญ</button></div>
+ </div>
+</section>
+
+<section id="sprite" class="s5">
+ <h2><b>5</b>สไปรต์และแอนิเมชัน 2 มิติ</h2>
+ <p>สไปรต์ (Sprite) คือภาพ 2 มิติของตัวละครหรือวัตถุในเกม การเคลื่อนไหวเกิดจากการสลับภาพหลายภาพ (เฟรม) ต่อเนื่องกันอย่างรวดเร็ว</p>
+ <div class="sprite">
+  <svg id="sp" viewBox="0 0 200 200" role="img" aria-label="ตัวละครสไปรต์เดินสลับ 2 เฟรม">
+   <ellipse cx="100" cy="184" rx="44" ry="6" fill="var(--ink)" opacity=".2"/>
+   <g class="la"><rect x="68" y="130" width="22" height="44" rx="6" fill="#e1261c" stroke="var(--ink)" stroke-width="4"/><rect x="112" y="136" width="22" height="34" rx="6" fill="#e1261c" stroke="var(--ink)" stroke-width="4" transform="translate(0,0)"/></g>
+   <g class="lb"><rect x="82" y="136" width="22" height="34" rx="6" fill="#e1261c" stroke="var(--ink)" stroke-width="4"/><rect x="104" y="130" width="22" height="44" rx="6" fill="#e1261c" stroke="var(--ink)" stroke-width="4"/></g>
+   <g class="bd"><rect x="60" y="82" width="80" height="62" rx="12" fill="#1d4fd7" stroke="var(--ink)" stroke-width="4"/><circle cx="100" cy="52" r="34" fill="#ffc928" stroke="var(--ink)" stroke-width="4"/><circle cx="88" cy="50" r="5" fill="var(--ink)"/><circle cx="114" cy="50" r="5" fill="var(--ink)"/><path d="M88 66 Q100 76 112 66" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  </svg>
+  <div>
+   <button type="button" class="play" id="pl" aria-pressed="false">เล่นแอนิเมชันเดิน</button>
+   <ul style="margin-top:14px">
+    <li><b>เฟรม (Frame):</b> ภาพหนึ่งภาพของการเคลื่อนไหว</li>
+    <li><b>วงจรการเดิน (Walk Cycle):</b> ภาพต่อเนื่องที่วนซ้ำได้ มักใช้ 4-8 เฟรม</li>
+    <li><b>FPS:</b> จำนวนเฟรมต่อวินาที แอนิเมชันสไปรต์ส่วนใหญ่ใช้ประมาณ 8-12 FPS</li>
+    <li><b>สไปรต์ชีต (Sprite Sheet):</b> รวมทุกเฟรมไว้ในภาพเดียว เกมจึงโหลดเร็วกว่าโหลดทีละภาพ</li>
+   </ul>
+  </div>
+ </div>
+ <p>นอกจากท่าเดิน ตัวละครควรมีท่ายืนนิ่ง (Idle) ท่ากระโดด ท่าโจมตี และท่าโดนโจมตี เพื่อให้ผู้เล่นรู้สึกถึงชีวิตของตัวละคร</p>
+</section>
+
+<section id="tech" class="s1">
+ <h2><b>6</b>ข้อกำหนดทางเทคนิคของไฟล์กราฟิกเกม</h2>
+ <div class="scroll"><table>
+  <tr><th>หัวข้อ</th><th>แนวทาง</th></tr>
+  <tr><td>ชนิดไฟล์</td><td>PNG พื้นหลังโปร่งใสสำหรับตัวละครและไอเทม SVG สำหรับภาพเวกเตอร์ JPG เหมาะกับพื้นหลังที่ไม่ต้องโปร่งใสและต้องการไฟล์เล็ก</td></tr>
+  <tr><td>ขนาดภาพ</td><td>กำหนดขนาดมาตรฐานก่อนวาด เช่น ตัวละคร 64 × 64 พิกเซล ไอคอน 32 × 32 พิกเซล เพื่อให้ทุกชิ้นมีสัดส่วนสอดคล้องกัน</td></tr>
+  <tr><td>ความละเอียดหน้าจอ</td><td>ออกแบบให้รองรับหลายขนาดจอ เช่น 16:9 และเว้นขอบปลอดภัยไม่ให้ UI ตกขอบจอ</td></tr>
+  <tr><td>ขนาดไฟล์</td><td>ลดขนาดโดยตัดส่วนว่างที่ไม่ใช้ ลดจำนวนสี และบีบอัดไฟล์ เพื่อให้เกมโหลดเร็ว</td></tr>
+  <tr><td>การตั้งชื่อไฟล์</td><td>ตั้งชื่อเป็นระบบ เช่น hero_walk_01.png, ui_button_start.png ใช้ภาษาอังกฤษไม่มีเว้นวรรค เพื่อให้ทีมค้นหาและเรียกใช้ได้ง่าย</td></tr>
+  <tr><td>การแยกเลเยอร์และสำรองไฟล์</td><td>เก็บไฟล์ต้นฉบับแยกเลเยอร์ไว้แก้ไข และส่งออกไฟล์ใช้งานแยกต่างหาก</td></tr>
+ </table></div>
+</section>
+
+<section id="process" class="s2">
+ <h2><b>7</b>ขั้นตอนการออกแบบและสร้างกราฟิกเกม</h2>
+ <ol class="steps">
+  <li><b>กำหนดแนวคิดเกม</b> ตอบว่าเกมเกี่ยวกับอะไร ใครเล่น เล่นบนอุปกรณ์ใด และอารมณ์ที่ต้องการคืออะไร</li>
+  <li><b>ทำรายการกราฟิกที่ต้องใช้ (Asset List)</b> ระบุตัวละคร ฉาก ไอเทม UI และเอฟเฟกต์ พร้อมลำดับความสำคัญ</li>
+  <li><b>เลือกสไตล์และชุดสี</b> ทำกระดานแรงบันดาลใจและแนวทางสไตล์ภาพ เพื่อให้ทุกคนในทีมสร้างงานไปทางเดียวกัน</li>
+  <li><b>ร่างและออกแบบ</b> สร้างตัวละคร ฉาก ไอเทม และ UI ตามสไตล์ที่เลือก</li>
+  <li><b>สร้างและส่งออกไฟล์</b> วาดด้วยโปรแกรมกราฟิก แยกเลเยอร์ ตั้งชื่อไฟล์ และส่งออกให้ตรงข้อกำหนด</li>
+  <li><b>นำเข้าในเกมและทดลองเล่น</b> ตรวจว่าภาพชัด ขนาดพอดี ไม่บังกัน และอ่านข้อมูลง่ายบนอุปกรณ์จริง</li>
+  <li><b>ปรับปรุงตามผลทดสอบ</b> ให้เพื่อนหรือผู้เล่นจริงลองเล่น แล้วแก้ไขจุดที่ยังสับสนหรือไม่สวย</li>
+ </ol>
+</section>
+
+<section id="rights" class="s3">
+ <h2><b>8</b>ลิขสิทธิ์และความเหมาะสมของกราฟิกเกม</h2>
+ <ul>
+  <li><b>ไม่คัดลอกงานผู้อื่น:</b> ใช้เป็นแรงบันดาลใจได้ แต่ต้องสร้างงานเอง</li>
+  <li><b>ตรวจสิทธิ์การใช้งานของไฟล์สำเร็จรูป:</b> ภาพ ฟอนต์ และเสียงที่ดาวน์โหลดมา ต้องดูเงื่อนไข เช่น ใช้ฟรีหรือไม่ ใช้เชิงพาณิชย์ได้หรือไม่ ต้องให้เครดิตหรือไม่</li>
+  <li><b>ให้เครดิตผู้สร้าง:</b> เมื่อใช้งานของผู้อื่นตามเงื่อนไข ควรระบุเครดิตตามที่กำหนด</li>
+  <li><b>เหมาะกับวัยผู้เล่น:</b> เนื้อหาภาพ ความรุนแรง และสัญลักษณ์ ต้องเหมาะสมกับกลุ่มเป้าหมาย โดยเฉพาะเกมสำหรับเด็กและเกมการศึกษา</li>
+ </ul>
+</section>
+
+<section id="quiz" class="s4">
+ <h2><b>9</b>สรุปและทบทวน</h2>
+ <p>กราฟิกเกมที่ดีเริ่มจากเลือก <b>สไตล์ภาพ</b> ที่เหมาะสม ออกแบบ <b>ตัวละคร ฉาก ไอเทม และ UI</b> ให้อ่านง่ายและสอดคล้องกัน สร้าง <b>สไปรต์</b> ตามข้อกำหนดไฟล์ และ <b>ทดสอบเล่นจริง</b> เพื่อปรับปรุง ลองตอบคำถามแล้วกดดูเฉลย</p>
+ <details><summary>1. กราฟิกในเกมมีหน้าที่อะไรบ้าง</summary><p>สื่อสารข้อมูล สร้างอัตลักษณ์ เล่าเรื่องและสร้างอารมณ์ และช่วยให้เล่นง่าย</p></details>
+ <details><summary>2. HUD คืออะไร ยกตัวอย่าง</summary><p>ข้อมูลที่แสดงบนหน้าจอขณะเล่นเกม เช่น แถบพลัง คะแนน เหรียญ</p></details>
+ <details><summary>3. ทำไมต้องให้ผลตอบกลับ (Feedback) ในส่วนต่อประสานผู้เล่น</summary><p>เพื่อให้ผู้เล่นรู้ทันทีว่าการกระทำของตนส่งผลอย่างไร เช่น แถบพลังลดเมื่อโดนโจมตี</p></details>
+ <details><summary>4. สไปรต์ชีต (Sprite Sheet) คืออะไร มีประโยชน์อย่างไร</summary><p>ภาพที่รวมทุกเฟรมของแอนิเมชันไว้ในไฟล์เดียว ทำให้เกมโหลดเร็วและจัดการง่าย</p></details>
+ <details><summary>5. ไฟล์ภาพตัวละครที่ต้องการพื้นหลังโปร่งใส ควรบันทึกเป็นชนิดใด</summary><p>PNG</p></details>
+ <div class="cta"><a class="btn" href="https://forms.gle/49GwuNmPV3Y46vEX9" target="_blank" rel="noopener noreferrer">แบบฝึกหัดประจำบท</a></div>
+</section>
+</main>
+
+<footer>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</footer>
+<script>
+var hp=100,cn=0;
+function $(i){return document.getElementById(i)}
+function render(m){$('hp').style.width=hp+'%';$('bar').classList.toggle('low',hp<=30);$('cn').textContent=cn;$('ms').textContent=m}
+document.querySelectorAll('.pad button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.dataset.a,m;
+if(hp===0&&a!=='heal'){render('เกมจบ กด "ฟื้นพลัง" เพื่อเริ่มใหม่');return}
+if(a==='hit'){hp=Math.max(0,hp-25);m=hp===0?'เกมจบ กด "ฟื้นพลัง" เพื่อเริ่มใหม่':hp<=30?'พลังเหลือน้อย แถบเปลี่ยนเป็นสีแดงเพื่อเตือนผู้เล่น':'พลังลดลง ผู้เล่นเห็นผลทันที'}
+else if(a==='heal'){hp=Math.min(100,hp+25);m='พลังเพิ่มขึ้น แถบกลับเป็นสีเขียว'}
+else{cn++;m='ได้รับเหรียญ ตัวเลขเพิ่มขึ้นให้ผู้เล่นเห็นรางวัล'}
+render(m)})});
+var sp=$('sp'),pl=$('pl');
+pl.addEventListener('click',function(){var on=sp.classList.toggle('run');pl.setAttribute('aria-pressed',on);pl.textContent=on?'หยุดแอนิเมชัน':'เล่นแอนิเมชันเดิน'});
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หน่วยที่ 1 พื้นฐานการออกแบบองค์ประกอบกราฟิก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--ink:#1b1b22;--mute:#5a5a66;--card:#fff;--line:#1b1b22;--red:#e1261c;--blue:#1d4fd7;--yel:#ffc928;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a}}
+:root[data-theme="dark"]{--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:4px solid var(--line);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:48px 22px}
+.hero .unit{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;font-weight:600;padding:4px 16px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5.2vw,56px);font-weight:800}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:34em}
+.art{position:relative;aspect-ratio:1;max-width:340px;width:100%;justify-self:center}
+.art i{position:absolute;display:block}
+.a1{width:62%;height:62%;background:var(--yel);border-radius:50%;left:0;top:0}
+.a2{width:52%;height:52%;background:var(--blue);right:0;top:12%}
+.a3{width:0;height:0;border-left:30% solid transparent;border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:156px solid var(--red);left:18%;bottom:0}
+.a4{width:100%;height:6px;background:var(--ink);left:0;bottom:14%;transform:rotate(-12deg);transform-origin:left}
+.btn{display:inline-block;margin-top:20px;background:var(--red);color:#fff;text-decoration:none;font-family:Prompt;font-weight:600;font-size:18px;padding:10px 26px;border:3px solid var(--line);border-radius:99px;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.cta{text-align:center;margin-top:24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--line);z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-family:Prompt;font-size:15px;padding:2px 12px;border:2px solid var(--line);border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--yel);color:#1b1b22;outline:none}
+section{padding:54px 0 8px}
+section h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+section h2 b{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:22px;border-radius:50%}
+.s2 h2 b{background:var(--red)}.s4 h2 b{background:var(--red)}.s3 h2 b,.s5 h2 b{background:var(--yel);color:#1b1b22}
+p{margin:0 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{background:var(--card);border:2px solid var(--line);padding:18px 20px;border-radius:6px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card svg{width:100%;height:84px;display:block;margin-bottom:8px}
+.card p{font-size:16.5px;color:var(--mute);margin:0}
+.note{border-left:8px solid var(--yel);background:var(--card);padding:14px 20px;margin:20px 0}
+.wheel-box{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;margin:20px 0}
+.wheel{width:260px;height:260px;border-radius:50%;border:3px solid var(--line);
+background:conic-gradient(#ffe000 0 30deg,#ffb300 30deg 60deg,#ff7a00 60deg 90deg,#f23b1e 90deg 120deg,#e1121f 120deg 150deg,#b01070 150deg 180deg,#6b2fa0 180deg 210deg,#3e3eb0 210deg 240deg,#1f5fd0 240deg 270deg,#0e9aa0 270deg 300deg,#2fa84f 300deg 330deg,#a6ce2a 330deg 360deg);
+-webkit-mask:radial-gradient(circle,transparent 24%,#000 25%);mask:radial-gradient(circle,transparent 24%,#000 25%)}
+ul{padding-left:1.2em;margin:0 0 14px}li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{padding:4px 14px;border-radius:99px;font-family:Prompt;font-size:15px;color:#fff}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);font-size:16.5px}
+th,td{border:2px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-family:Prompt}
+.scroll{overflow-x:auto}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);padding:12px 18px 12px 62px;position:relative;border-radius:6px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:Prompt;font-weight:600;display:grid;place-items:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:Prompt;font-weight:600}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:64px;background:var(--ink);color:var(--bg);text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-bottom,0px));font-family:Prompt;font-weight:600;font-size:18px;border-top:8px solid var(--yel)}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.art{max-width:240px}.wheel-box{grid-template-columns:1fr;justify-items:center}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="unit">หน่วยที่ 1</span>
+   <h1>หน่วยที่ 1 พื้นฐานการออกแบบองค์ประกอบกราฟิก</h1>
+   <p>เรียนรู้ว่ากราฟิกที่ดูดีเกิดจากอะไร ตั้งแต่จุด เส้น สี ตัวอักษร ไปจนถึงหลักการจัดวางที่ช่วยให้ผู้ชมเข้าใจสารได้ในพริบตา</p>
+
+  <div class="art" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+ </div>
+</header>
+<nav aria-label="สารบัญ"><div class="wrap">
+ <a href="#meaning">ความหมาย</a><a href="#elements">องค์ประกอบ</a><a href="#principles">หลักการออกแบบ</a><a href="#color">สี</a><a href="#type">ตัวอักษร</a><a href="#image">ชนิดของภาพ</a><a href="#process">ขั้นตอน</a><a href="#quiz">ทบทวน</a>
+</div></nav>
+
+<main class="wrap">
+<section id="meaning" class="s1">
+ <h2><b>1</b>ความหมายของการออกแบบกราฟิก</h2>
+ <p>การออกแบบกราฟิก (Graphic Design) คือการนำองค์ประกอบทางสายตา เช่น ภาพ สี รูปร่าง และตัวอักษร มาจัดวางอย่างมีจุดมุ่งหมาย เพื่อสื่อสารข้อมูล ความคิด หรืออารมณ์ไปยังผู้ชมให้ชัดเจนและน่าสนใจ</p>
+ <div class="grid">
+  <div class="card"><h3>สื่อสารให้ชัด</h3><p>ผู้ชมต้องรู้ว่าสารหลักคืออะไร เช่น ชื่องาน วันเวลา หรือข้อควรระวัง</p></div>
+  <div class="card"><h3>ดึงดูดความสนใจ</h3><p>ใช้จุดเด่น สี และภาพให้หยุดสายตาผู้ชมได้ภายในไม่กี่วินาที</p></div>
+  <div class="card"><h3>สร้างความจดจำ</h3><p>ความสม่ำเสมอของสีและตัวอักษรทำให้เกิดภาพลักษณ์ที่จำได้ง่าย</p></div>
+ </div>
+ <p>งานกราฟิกพบได้ทั่วไป เช่น โปสเตอร์ ป้ายโฆษณา โลโก้ บรรจุภัณฑ์ อินโฟกราฟิก หน้าเว็บไซต์ และสื่อสังคมออนไลน์</p>
+</section>
+
+<section id="elements" class="s2">
+ <h2><b>2</b>องค์ประกอบพื้นฐานของกราฟิก</h2>
+ <p>ทุกงานกราฟิกประกอบขึ้นจากองค์ประกอบพื้นฐาน 8 อย่างต่อไปนี้</p>
+ <div class="grid">
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="60" cy="42" r="14" fill="var(--red)"/></svg><h3>จุด (Point)</h3><p>หน่วยที่เล็กที่สุด เมื่อนำมาเรียงต่อกันจะเกิดเป็นเส้น หรือสร้างลวดลายและเงา</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M10 70 L50 14 L70 56 L110 20" stroke="var(--blue)" stroke-width="6" fill="none" stroke-linecap="round"/></svg><h3>เส้น (Line)</h3><p>เส้นตรงให้ความมั่นคง เส้นโค้งให้ความนุ่มนวล เส้นเฉียงให้ความเคลื่อนไหว เส้นซิกแซกให้ความตื่นเต้น</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="8" y="22" width="36" height="40" fill="var(--yel)"/><circle cx="68" cy="42" r="20" fill="var(--red)"/><path d="M90 62 L104 22 L118 62Z" fill="var(--blue)"/></svg><h3>รูปร่าง (Shape)</h3><p>พื้นที่ 2 มิติ มี 3 กลุ่มหลัก คือ เรขาคณิต (สี่เหลี่ยม วงกลม สามเหลี่ยม) รูปอิสระ และรูปธรรมชาติ</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><ellipse cx="60" cy="70" rx="30" ry="7" fill="var(--mute)" opacity=".4"/><circle cx="60" cy="38" r="26" fill="var(--blue)"/><circle cx="52" cy="29" r="8" fill="#fff" opacity=".5"/></svg><h3>รูปทรง (Form)</h3><p>รูปร่างที่มีความลึก สร้างมิติด้วยแสงเงา ทำให้ดูเหมือนมีปริมาตร</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="8" y="14" width="34" height="56" fill="var(--red)"/><rect x="43" y="14" width="34" height="56" fill="var(--yel)"/><rect x="78" y="14" width="34" height="56" fill="var(--blue)"/></svg><h3>สี (Color)</h3><p>สร้างอารมณ์และความหมาย เป็นองค์ประกอบที่ดึงดูดสายตาได้เร็วที่สุด</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><defs><pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="var(--ink)"/></pattern></defs><rect x="8" y="12" width="48" height="60" fill="url(#p)"/><path d="M64 12h48M64 24h48M64 36h48M64 48h48M64 60h48" stroke="var(--ink)" stroke-width="2"/></svg><h3>พื้นผิว (Texture)</h3><p>ลักษณะผิวสัมผัสที่มองเห็น เช่น หยาบ เรียบ ขรุขระ ช่วยเพิ่มความสมจริงและความน่าสนใจ</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="8" width="108" height="68" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="14" y="16" width="30" height="22" fill="var(--blue)"/></svg><h3>พื้นที่ว่าง (Space)</h3><p>ส่วนที่ไม่มีองค์ประกอบ ช่วยให้งานโปร่ง อ่านง่าย และเน้นจุดสำคัญ</p></div>
+  <div class="card"><svg viewBox="0 0 120 84" aria-hidden="true"><text x="60" y="62" text-anchor="middle" font-family="Prompt,sans-serif" font-weight="800" font-size="54" fill="var(--ink)">กอ</text></svg><h3>ตัวอักษร (Type)</h3><p>ทั้งสื่อความหมายและเป็นภาพ เลือกให้เหมาะกับเนื้อหาและกลุ่มผู้ชม</p></div>
+ </div>
+</section>
+
+<section id="principles" class="s3">
+ <h2><b>3</b>หลักการออกแบบองค์ประกอบ</h2>
+ <p>เมื่อมีองค์ประกอบครบแล้ว ต้องจัดวางตามหลักการเหล่านี้ งานจึงดูเป็นระเบียบและสื่อสารได้ดี</p>
+ <div class="scroll"><table>
+  <tr><th>หลักการ</th><th>ความหมาย</th><th>วิธีใช้</th></tr>
+  <tr><td>สมดุล (Balance)</td><td>น้ำหนักภาพซ้าย-ขวา บน-ล่าง เท่ากันหรือรู้สึกพอดี</td><td>แบบสมมาตรให้ความเป็นทางการ แบบไม่สมมาตรให้ความทันสมัย</td></tr>
+  <tr><td>เอกภาพ (Unity)</td><td>ทุกส่วนดูเป็นเรื่องเดียวกัน</td><td>ใช้ชุดสี ตัวอักษร และรูปแบบภาพที่สอดคล้องกัน</td></tr>
+  <tr><td>จุดเด่น (Emphasis)</td><td>จุดที่ดึงสายตาเป็นอันดับแรก</td><td>ทำให้ใหญ่ขึ้น ใช้สีสดกว่า หรือวางแยกให้เด่น</td></tr>
+  <tr><td>ความตัดกัน (Contrast)</td><td>ความต่างของสี ขนาด หรือน้ำหนัก</td><td>ตัวอักษรสีอ่อนบนพื้นเข้ม ขนาดใหญ่เทียบกับเล็ก</td></tr>
+  <tr><td>จังหวะ (Rhythm)</td><td>การซ้ำหรือเปลี่ยนรูปแบบอย่างมีระบบ</td><td>ซ้ำองค์ประกอบในระยะที่สม่ำเสมอ นำสายตาไปทั่วงาน</td></tr>
+  <tr><td>สัดส่วน (Proportion)</td><td>ความสัมพันธ์ของขนาดแต่ละส่วน</td><td>ใช้กฎสามส่วน (Rule of Thirds) วางจุดสำคัญบนจุดตัดของเส้น</td></tr>
+  <tr><td>ความกลมกลืน (Harmony)</td><td>ความสอดคล้องของสีและรูปทรง</td><td>เลือกองค์ประกอบที่มีลักษณะใกล้เคียงกัน</td></tr>
+ </table></div>
+ <div class="note"><b>เคล็ดลับ:</b> ผู้ชมมักอ่านจากบนลงล่างและซ้ายไปขวา ควรวางข้อมูลสำคัญที่สุดไว้ด้านบนหรือกลางภาพ แล้วเรียงลำดับความสำคัญของข้อมูลให้ชัด</div>
+</section>
+
+<section id="color" class="s4">
+ <h2><b>4</b>ทฤษฎีสีเบื้องต้น</h2>
+ <div class="wheel-box">
+  <div class="wheel" role="img" aria-label="วงจรสี 12 สี"></div>
+  <div>
+   <p><b>วงจรสี</b> ประกอบด้วย 12 สี แบ่งตามลำดับดังนี้</p>
+   <ul>
+    <li><b>สีขั้นที่ 1:</b> แดง เหลือง น้ำเงิน เป็นสีที่ผสมจากสีอื่นไม่ได้</li>
+    <li><b>สีขั้นที่ 2:</b> ส้ม เขียว ม่วง เกิดจากผสมสีขั้นที่ 1 สองสี</li>
+    <li><b>สีขั้นที่ 3:</b> เกิดจากสีขั้นที่ 1 ผสมสีขั้นที่ 2 ที่อยู่ติดกัน เช่น เขียวเหลือง ส้มแดง</li>
+   </ul>
+  </div>
+ </div>
+ <h3>วรรณะของสี</h3>
+ <div class="chips"><span class="chip" style="background:#e1261c">วรรณะร้อน: แดง ส้ม เหลือง</span><span class="chip" style="background:#1d4fd7">วรรณะเย็น: น้ำเงิน เขียว ม่วง</span></div>
+ <p>สีร้อนให้ความรู้สึกกระตือรือร้น อบอุ่น สีเย็นให้ความสงบ สบายตา</p>
+ <h3>โครงสีที่นิยมใช้</h3>
+ <div class="grid">
+  <div class="card"><h3>สีกลมกลืน</h3><p>สีที่อยู่ติดกันในวงจรสี ให้ภาพนุ่มนวล สบายตา</p></div>
+  <div class="card"><h3>สีตรงข้าม</h3><p>สีที่อยู่ตรงกันข้ามในวงจรสี เช่น น้ำเงินกับส้ม ให้ความเด่นและสดใส</p></div>
+  <div class="card"><h3>สีเอกรงค์</h3><p>ใช้สีเดียวแต่ปรับความอ่อน-เข้ม ให้ภาพดูเรียบง่ายและเป็นเอกภาพ</p></div>
+ </div>
+ <h3>ระบบสีในงานดิจิทัล</h3>
+ <div class="scroll"><table>
+  <tr><th>ระบบสี</th><th>สีหลัก</th><th>ใช้กับ</th></tr>
+  <tr><td>RGB</td><td>แดง เขียว น้ำเงิน (ผสมแสง ยิ่งผสมยิ่งสว่าง)</td><td>จอคอมพิวเตอร์ มือถือ เว็บไซต์</td></tr>
+  <tr><td>CMYK</td><td>ฟ้า ชมพูม่วง เหลือง ดำ (ผสมหมึก ยิ่งผสมยิ่งเข้ม)</td><td>งานพิมพ์ เช่น โปสเตอร์ นามบัตร</td></tr>
+ </table></div>
+</section>
+
+<section id="type" class="s5">
+ <h2><b>5</b>ตัวอักษรในงานกราฟิก</h2>
+ <p>ตัวอักษรที่ดีต้องอ่านง่ายก่อนสวยงาม แบ่งเป็นกลุ่มหลักได้ดังนี้</p>
+ <div class="grid">
+  <div class="card"><h3 style="font-family:Sarabun">แบบมีหัว</h3><p>ตัวอักษรที่มีหัวกลม เช่น ไทยสารบัญ ให้ความเป็นทางการและอ่านเนื้อหายาวได้สบาย</p></div>
+  <div class="card"><h3>แบบไม่มีหัว</h3><p>เส้นเรียบเสมอกัน เช่น Prompt ให้ความทันสมัย เหมาะกับหัวข้อและหน้าจอ</p></div>
+  <div class="card"><h3 style="font-family:cursive">แบบประดิษฐ์</h3><p>ตัวอักษรลายมือหรือตกแต่ง เหมาะกับหัวข้อสั้น ๆ ไม่ควรใช้กับเนื้อหายาว</p></div>
+ </div>
+ <ul>
+  <li>ใช้ตัวอักษรไม่เกิน 2-3 แบบในหนึ่งงาน</li>
+  <li>สร้างลำดับชั้นด้วยขนาดและน้ำหนัก: หัวข้อใหญ่ หัวข้อรอง เนื้อหา</li>
+  <li>พื้นหลังกับตัวอักษรต้องตัดกันชัดเจน</li>
+  <li>เว้นระยะบรรทัดให้พอดี ไม่ให้แน่นเกินไป</li>
+ </ul>
+</section>
+
+<section id="image" class="s1">
+ <h2><b>6</b>ชนิดของภาพกราฟิก</h2>
+ <div class="scroll"><table>
+  <tr><th></th><th>ภาพบิตแมป (Raster)</th><th>ภาพเวกเตอร์ (Vector)</th></tr>
+  <tr><td>โครงสร้าง</td><td>จุดสี่เหลี่ยมเล็ก ๆ (พิกเซล)</td><td>สูตรคณิตศาสตร์ของเส้นและรูปร่าง</td></tr>
+  <tr><td>เมื่อขยาย</td><td>ภาพแตก ไม่คมชัด</td><td>คมชัดเท่าเดิม</td></tr>
+  <tr><td>เหมาะกับ</td><td>ภาพถ่าย ภาพที่มีสีไล่ละเอียด</td><td>โลโก้ ไอคอน ภาพประกอบ</td></tr>
+  <tr><td>นามสกุลไฟล์</td><td>JPG, PNG, GIF</td><td>SVG, AI</td></tr>
+ </table></div>
+</section>
+
+<section id="process" class="s2">
+ <h2><b>7</b>ขั้นตอนการออกแบบ</h2>
+ <ol class="steps">
+  <li><b>วิเคราะห์โจทย์</b> กำหนดวัตถุประสงค์ กลุ่มเป้าหมาย และสารที่ต้องสื่อ</li>
+  <li><b>รวบรวมข้อมูลและแรงบันดาลใจ</b> ศึกษางานที่คล้ายกัน เตรียมภาพและข้อความ</li>
+  <li><b>ร่างแนวคิด</b> สเก็ตช์ภาพคร่าว ๆ หลายแบบ แล้วเลือกแบบที่ดีที่สุด</li>
+  <li><b>ลงมือสร้างงาน</b> ใช้โปรแกรมกราฟิก จัดวางตามหลักการออกแบบ</li>
+  <li><b>ตรวจสอบและปรับปรุง</b> ตรวจความถูกต้อง ความอ่านง่าย และขอความเห็นจากผู้อื่น</li>
+  <li><b>ส่งมอบงาน</b> บันทึกไฟล์ให้เหมาะกับการใช้งาน ทั้งหน้าจอและงานพิมพ์</li>
+ </ol>
+</section>
+
+<section id="quiz" class="s3">
+ <h2><b>8</b>สรุปและทบทวน</h2>
+ <p>การออกแบบกราฟิกที่ดีเริ่มจากการเข้าใจ <b>องค์ประกอบ</b> นำไปจัดวางด้วย <b>หลักการออกแบบ</b> เลือก <b>สี</b> และ <b>ตัวอักษร</b> ให้เหมาะสม และทำงานตาม <b>ขั้นตอน</b> อย่างเป็นระบบ ลองตอบคำถามต่อไปนี้ แล้วกดดูเฉลย</p>
+ <details><summary>1. จุด เส้น และรูปร่าง จัดเป็นอะไรของงานกราฟิก</summary><p>เป็นองค์ประกอบพื้นฐานของการออกแบบ</p></details>
+ <details><summary>2. สีขั้นที่ 1 มีอะไรบ้าง</summary><p>แดง เหลือง และน้ำเงิน</p></details>
+ <details><summary>3. งานที่จะส่งไปพิมพ์ควรใช้ระบบสีใด</summary><p>CMYK เพราะเป็นระบบสีที่ผสมจากหมึกพิมพ์</p></details>
+ <details><summary>4. ภาพโลโก้ที่ต้องขยายเป็นป้ายใหญ่โดยไม่แตก ควรสร้างเป็นภาพชนิดใด</summary><p>ภาพเวกเตอร์ เพราะขยายได้โดยไม่สูญเสียความคมชัด</p></details>
+ <details><summary>5. วิธีใดช่วยสร้างจุดเด่นในงานกราฟิกได้</summary><p>ใช้ขนาดที่ใหญ่ขึ้น สีที่ตัดกัน หรือวางแยกจากองค์ประกอบอื่นให้โดดเด่น</p></details>
+ <div class="cta"><a class="btn" href="https://forms.gle/2sBLPu2tiuEaWbTg8" target="_blank" rel="noopener noreferrer">แบบฝึกหัดประจำบท</a></div>
+</section>
+</main>
+
+<footer>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</footer>
+</body>
+</html>

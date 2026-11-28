@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หน่วยที่ 3 การออกแบบและสร้างเสื้อผ้าและอุปกรณ์ตัวละคร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--ink:#1b1b22;--mute:#5a5a66;--card:#fff;--line:#1b1b22;--red:#e1261c;--blue:#1d4fd7;--yel:#ffc928;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a}}
+:root[data-theme="dark"]{--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:4px solid var(--line);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:48px 22px}
+.hero .unit{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;font-weight:600;padding:4px 16px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5.2vw,54px);font-weight:800}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:34em}
+.art{max-width:320px;width:100%;justify-self:center}
+.art svg{width:100%;height:auto;display:block}
+.btn{display:inline-block;margin-top:20px;background:var(--red);color:#fff;text-decoration:none;font-family:Prompt;font-weight:600;font-size:18px;padding:10px 26px;border:3px solid var(--line);border-radius:99px;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.cta{text-align:center;margin-top:24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--line);z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-family:Prompt;font-size:15px;padding:2px 12px;border:2px solid var(--line);border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--yel);color:#1b1b22;outline:none}
+section{padding:54px 0 8px}
+section h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+section h2 b{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:22px;border-radius:50%}
+.s2 h2 b,.s4 h2 b{background:var(--red)}.s3 h2 b,.s5 h2 b{background:var(--yel);color:#1b1b22}
+p{margin:0 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{background:var(--card);border:2px solid var(--line);padding:18px 20px;border-radius:6px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card svg{width:100%;height:110px;display:block;margin-bottom:8px}
+.card p{font-size:16.5px;color:var(--mute);margin:0}
+.note{border-left:8px solid var(--yel);background:var(--card);padding:14px 20px;margin:20px 0}
+ul{padding-left:1.2em;margin:0 0 14px}li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);font-size:16.5px}
+th,td{border:2px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-family:Prompt}
+.scroll{overflow-x:auto}
+.lab{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px;margin:20px 0}
+.lab svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:6px}
+.ctl h3{font-size:18px;margin:0 0 6px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;margin:0 16px 8px 0;cursor:pointer;font-size:17px}
+.ctl input{width:20px;height:20px;accent-color:var(--red)}
+.sw{display:flex;gap:10px;margin:6px 0 12px}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 4px var(--yel)}
+.sw button:focus-visible,.ctl input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);padding:12px 18px 12px 62px;position:relative;border-radius:6px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:Prompt;font-weight:600;display:grid;place-items:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:Prompt;font-weight:600}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:64px;background:var(--ink);color:var(--bg);text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-bottom,0px));font-family:Prompt;font-weight:600;font-size:18px;border-top:8px solid var(--yel)}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.art{max-width:240px}.lab{grid-template-columns:1fr}.lab svg{max-width:240px;margin:0 auto}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="unit">หน่วยที่ 3</span>
+   <h1>หน่วยที่ 3 การออกแบบและสร้างเสื้อผ้าและอุปกรณ์ตัวละคร</h1>
+   <p>เสื้อผ้าและอุปกรณ์บอกเล่าอาชีพ ยุคสมัย และนิสัยของตัวละครได้ทันที เรียนรู้ตั้งแต่การคิดแนวคิด การเลือกรูปทรง สี วัสดุ ไปจนถึงการสร้างด้วยโปรแกรมกราฟิก</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="108" fill="var(--yel)" opacity=".35"/><path d="M78 92 L100 78 Q120 94 140 78 L162 92 L184 130 L162 142 L152 126 V196 H88 V126 L78 142 L56 130Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M100 78 Q120 94 140 78" fill="none" stroke="var(--ink)" stroke-width="4"/><rect x="108" y="120" width="24" height="12" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/><path d="M92 54 L120 8 L148 54Z" fill="var(--red)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><rect x="82" y="52" width="76" height="12" rx="6" fill="var(--red)" stroke="var(--ink)" stroke-width="4"/><path d="M200 60 V200" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="52" r="14" fill="var(--yel)" stroke="var(--ink)" stroke-width="4"/></svg>
+  </div>
+ </div>
+</header>
+<nav aria-label="สารบัญ"><div class="wrap">
+ <a href="#meaning">ความสำคัญ</a><a href="#types">ประเภท</a><a href="#concept">แนวคิด</a><a href="#shape">รูปทรง</a><a href="#color">สีและวัสดุ</a><a href="#process">ขั้นตอน</a><a href="#digital">สร้างด้วยโปรแกรม</a><a href="#quiz">ทบทวน</a>
+</div></nav>
+
+<main class="wrap">
+<section id="meaning" class="s1">
+ <h2><b>1</b>ความสำคัญของเสื้อผ้าและอุปกรณ์ตัวละคร</h2>
+ <p>เสื้อผ้าและอุปกรณ์ (Costume and Props) คือสิ่งที่ตัวละครสวมใส่ ถือ หรือพกติดตัว ช่วยเล่าเรื่องราวของตัวละครโดยไม่ต้องใช้คำพูด เช่น เห็นหมวกแม่ครัวก็รู้ว่าเป็นพ่อครัว เห็นเกราะและดาบก็รู้ว่าเป็นนักรบ</p>
+ <div class="grid">
+  <div class="card"><h3>บอกอาชีพและบทบาท</h3><p>ชุดและอุปกรณ์ช่วยให้ผู้ชมรู้ว่าตัวละครเป็นหมอ นักผจญภัย หรือพ่อมด</p></div>
+  <div class="card"><h3>บอกยุคและสถานที่</h3><p>ชุดไทยโบราณ ชุดอวกาศ หรือเกราะยุคกลาง บอกโลกที่ตัวละครอาศัยอยู่</p></div>
+  <div class="card"><h3>บอกบุคลิกและฐานะ</h3><p>ชุดเรียบร้อย ชุดมอซอ หรือเครื่องประดับหรูหรา สื่อนิสัยและฐานะของตัวละคร</p></div>
+  <div class="card"><h3>สร้างความจดจำ</h3><p>สิ่งที่ใส่ประจำ เช่น หมวกใบเดียว กระเป๋าใบเดิม ทำให้จำตัวละครได้ทันที</p></div>
+ </div>
+</section>
+
+<section id="types" class="s2">
+ <h2><b>2</b>ประเภทของเสื้อผ้าและอุปกรณ์</h2>
+ <div class="scroll"><table>
+  <tr><th>ประเภท</th><th>ตัวอย่าง</th><th>หน้าที่ในการออกแบบ</th></tr>
+  <tr><td>เสื้อผ้า</td><td>เสื้อ กางเกง กระโปรง ชุดเต็มตัว เกราะ ผ้าคลุม</td><td>บอกบุคลิก อาชีพ ยุคสมัย และเป็นส่วนใหญ่ของสีตัวละคร</td></tr>
+  <tr><td>เครื่องสวมศีรษะและรองเท้า</td><td>หมวก มงกุฎ ผ้าโพกหัว รองเท้าบูต รองเท้าแตะ</td><td>เพิ่มเอกลักษณ์ที่ซิลลูเอต และเห็นได้ชัดแม้ในระยะไกล</td></tr>
+  <tr><td>เครื่องประดับ</td><td>สร้อย แหวน แว่นตา ผ้าพันคอ เข็มกลัด</td><td>เพิ่มรายละเอียดเล็ก ๆ และจุดเน้นของสี</td></tr>
+  <tr><td>อุปกรณ์ถือ</td><td>ดาบ ไม้เท้า โล่ ธนู กล้อง หนังสือ</td><td>บอกความสามารถและวิธีการต่อสู้หรือทำงาน</td></tr>
+  <tr><td>อุปกรณ์พกพา</td><td>กระเป๋า เป้ ถุงยา เข็มขัดอุปกรณ์</td><td>บอกนิสัยและเรื่องราว เช่น นักเดินทางหรือหมอ</td></tr>
+ </table></div>
+ <div class="note"><b>จุดสำคัญ:</b> อุปกรณ์ทุกชิ้นควรมีเหตุผลที่สัมพันธ์กับตัวละคร หากตัดชิ้นไหนออกแล้วผู้ชมไม่เสียอะไร แปลว่าชิ้นนั้นอาจไม่จำเป็น</div>
+</section>
+
+<section id="concept" class="s3">
+ <h2><b>3</b>การกำหนดแนวคิดของชุด</h2>
+ <p>ก่อนวาด ให้ตอบคำถามเหล่านี้เพื่อให้ชุดสอดคล้องกับตัวละครและเรื่องราว</p>
+ <ul>
+  <li><b>ตัวละครคือใคร:</b> อาชีพ อายุ นิสัย และฐานะ</li>
+  <li><b>อยู่ในโลกแบบใด:</b> ยุคโบราณ ปัจจุบัน อนาคต หรือโลกแฟนตาซี และอากาศร้อนหรือหนาว</li>
+  <li><b>ใช้ทำอะไร:</b> ต่อสู้ ทำงาน ผจญภัย หรือเข้าสังคม ชุดต้องเหมาะกับกิจกรรมนั้น</li>
+  <li><b>วัฒนธรรมและแรงบันดาลใจ:</b> เช่น ชุดไทย ชุดชนเผ่า ชุดญี่ปุ่น ควรศึกษาข้อมูลจริงและให้เกียรติวัฒนธรรมนั้น</li>
+  <li><b>ผู้ชมคือใคร:</b> เด็กเล็กควรเรียบง่ายสดใส ผู้ใหญ่อาจละเอียดและซับซ้อนกว่า</li>
+ </ul>
+ <p>วิธีคิดที่ช่วยได้คือ <b>ภาพอ้างอิง (Reference)</b> รวบรวมภาพชุดจริง งานศิลปะ และสถาปัตยกรรม แล้วนำมาดัดแปลง ไม่ใช่คัดลอก</p>
+</section>
+
+<section id="shape" class="s4">
+ <h2><b>4</b>รูปทรง ซิลลูเอต และการจัดชั้นเสื้อผ้า</h2>
+ <p>รูปทรงของชุดมีผลต่อความรู้สึกเช่นเดียวกับรูปทรงตัวละคร และควรดูออกแม้เห็นเป็นเงาดำ</p>
+ <div class="grid">
+  <div class="card"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M44 18 H76 L96 100 H24Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg><h3>ทรงสามเหลี่ยม (เอ)</h3><p>กระโปรงบานหรือผ้าคลุม ให้ความสง่า อ่อนช้อย หรือลึกลับ</p></div>
+  <div class="card"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="30" y="14" width="60" height="86" rx="4" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/></svg><h3>ทรงสี่เหลี่ยม</h3><p>เกราะ เสื้อโค้ตตรง ให้ความแข็งแรง มั่นคง จริงจัง</p></div>
+  <div class="card"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M22 14 H98 L72 56 L98 100 H22 L48 56Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg><h3>ทรงนาฬิกาทราย</h3><p>เน้นเอวและช่วงไหล่ ให้ความเฉียบคมและมีสัดส่วนชัด</p></div>
+ </div>
+ <ul>
+  <li><b>จัดเป็นชั้น (Layering):</b> เสื้อชั้นใน ชั้นนอก ผ้าคลุม ช่วยเพิ่มมิติและรายละเอียด แต่ไม่ควรมากจนยุ่ง</li>
+  <li><b>จุดสนใจ:</b> เลือกชิ้นเด่นเพียงชิ้นเดียว เช่น หมวกหรือผ้าคลุม ส่วนอื่นให้เรียบกว่า</li>
+  <li><b>เหมาะกับการเคลื่อนไหว:</b> ชุดที่ยาวหรือใหญ่มากอาจทำแอนิเมชันยากและบังท่าทางตัวละคร</li>
+  <li><b>ความสมดุล:</b> ชุดอาจสมมาตรหรือไม่สมมาตรก็ได้ เช่น ผ้าคลุมไหล่ข้างเดียวให้ความน่าสนใจ</li>
+ </ul>
+</section>
+
+<section id="color" class="s5">
+ <h2><b>5</b>สี ลวดลาย และวัสดุ</h2>
+ <p>เมื่อได้รูปทรงแล้ว จึงเลือกสีและพื้นผิวให้ชุดเข้ากับบุคลิกตัวละครและแยกออกจากตัวละครได้ชัด</p>
+ <ul>
+  <li><b>สีชุดต้องตัดกับสีผิวและพื้นหลัง:</b> เพื่อให้ตัวละครไม่กลืนไปกับฉาก</li>
+  <li><b>ใช้ชุดสีไม่เกิน 3 สี:</b> สีหลักของชุด สีรอง และสีเน้นของอุปกรณ์ ให้สอดคล้องกับสีของตัวละคร</li>
+  <li><b>ลวดลายผ้า:</b> ลายทาง ลายตาราง ลายจุด และลายดอก เลือกให้เหมาะกับบุคลิก และไม่ควรใช้หลายลายในชุดเดียว</li>
+  <li><b>วัสดุ:</b> ผ้า หนัง โลหะ และขนสัตว์ แต่ละวัสดุสะท้อนแสงต่างกัน โลหะมีแสงเงาคม ผ้ามีรอยพับนุ่ม หนังมีเงามันเล็กน้อย</li>
+  <li><b>การเก่าและความสึกหรอ:</b> รอยปะ รอยเปื้อน หรือสีซีด เล่าประวัติของตัวละครได้</li>
+ </ul>
+ <h3 style="margin:22px 0 8px">ลองแต่งตัวละคร</h3>
+ <p>ทดลองเปลี่ยนสีชุดและเพิ่มอุปกรณ์ แล้วสังเกตว่าบุคลิกของตัวละครเปลี่ยนไปอย่างไร</p>
+ <div class="lab">
+  <svg id="char" viewBox="0 0 200 240" role="img" aria-label="ตัวละครสำหรับลองแต่งตัว">
+   <g id="cape" style="display:none"><path d="M56 112 L144 112 L172 214 L28 214Z" fill="#6b2fa0" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></g>
+   <ellipse cx="100" cy="228" rx="50" ry="7" fill="var(--ink)" opacity=".2"/>
+   <rect x="72" y="188" width="20" height="34" rx="6" fill="#8a5a2b" stroke="var(--ink)" stroke-width="4"/>
+   <rect x="108" y="188" width="20" height="34" rx="6" fill="#8a5a2b" stroke="var(--ink)" stroke-width="4"/>
+   <rect id="body" x="58" y="108" width="84" height="84" rx="14" fill="#1d4fd7" stroke="var(--ink)" stroke-width="4"/>
+   <rect x="58" y="160" width="84" height="12" fill="#ffc928" stroke="var(--ink)" stroke-width="3"/>
+   <circle cx="100" cy="66" r="46" fill="#ffd9a8" stroke="var(--ink)" stroke-width="4"/>
+   <circle cx="84" cy="62" r="6" fill="var(--ink)"/><circle cx="116" cy="62" r="6" fill="var(--ink)"/>
+   <path d="M82 82 Q100 98 118 82" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <g id="hat" style="display:none"><path d="M58 32 L100 -6 L142 32Z" fill="#e1261c" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="28" width="100" height="12" rx="6" fill="#e1261c" stroke="var(--ink)" stroke-width="4"/></g>
+   <g id="staff" style="display:none"><path d="M164 52 V224" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><circle cx="164" cy="44" r="12" fill="#ffc928" stroke="var(--ink)" stroke-width="4"/></g>
+  </svg>
+  <div class="ctl">
+   <h3>สีชุด</h3>
+   <div class="sw" id="sw">
+    <button type="button" aria-label="ชุดสีน้ำเงิน" aria-pressed="true" data-c="#1d4fd7" style="background:#1d4fd7"></button>
+    <button type="button" aria-label="ชุดสีแดง" aria-pressed="false" data-c="#e1261c" style="background:#e1261c"></button>
+    <button type="button" aria-label="ชุดสีเขียว" aria-pressed="false" data-c="#12906a" style="background:#12906a"></button>
+    <button type="button" aria-label="ชุดสีม่วง" aria-pressed="false" data-c="#6b2fa0" style="background:#6b2fa0"></button>
+   </div>
+   <h3>อุปกรณ์</h3>
+   <label><input type="checkbox" data-t="hat">หมวก</label>
+   <label><input type="checkbox" data-t="cape">ผ้าคลุม</label>
+   <label><input type="checkbox" data-t="staff">ไม้เท้า</label>
+  </div>
+ </div>
+</section>
+
+<section id="process" class="s1">
+ <h2><b>6</b>ขั้นตอนการออกแบบเสื้อผ้าและอุปกรณ์</h2>
+ <ol class="steps">
+  <li><b>วิเคราะห์ตัวละครและโจทย์</b> ดูบุคลิก บทบาท ฉาก และสื่อที่ใช้งาน</li>
+  <li><b>รวบรวมภาพอ้างอิง</b> ค้นหาชุดจริง ลวดลาย วัสดุ และอุปกรณ์ที่เกี่ยวข้อง แล้วจัดเป็นกระดานแรงบันดาลใจ</li>
+  <li><b>ร่างซิลลูเอตของชุด</b> วาดเป็นเงาหลายแบบบนโครงตัวละครเดิม เพื่อดูว่าชุดไหนเด่นและจำง่าย</li>
+  <li><b>เพิ่มรายละเอียด</b> วาดชั้นเสื้อผ้า รอยพับ ขอบ กระดุม และอุปกรณ์ โดยเน้นจุดสนใจ</li>
+  <li><b>กำหนดสี ลวดลาย และวัสดุ</b> ทดลองหลายชุดสีแล้วเลือกแบบที่แยกจากฉากและสื่อบุคลิกได้ดีที่สุด</li>
+  <li><b>ทำแผ่นข้อมูลชุด (Costume Sheet)</b> แสดงชุดด้านหน้า ด้านหลัง รายละเอียดอุปกรณ์ รหัสสี และวัสดุ</li>
+  <li><b>ทดสอบและปรับปรุง</b> ลองกับท่าทางต่าง ๆ ตรวจว่าชุดไม่บังท่าทาง และขอความเห็นจากผู้อื่น</li>
+ </ol>
+</section>
+
+<section id="digital" class="s2">
+ <h2><b>7</b>การสร้างเสื้อผ้าและอุปกรณ์ด้วยโปรแกรมกราฟิก</h2>
+ <ul>
+  <li><b>แยกเลเยอร์ตามชิ้นส่วน:</b> แยกเสื้อ กางเกง หมวก ผ้าคลุม และอุปกรณ์แต่ละชิ้นเป็นเลเยอร์ของตัวเอง พร้อมตั้งชื่อให้ชัด เพื่อสลับหรือแก้ไขได้ง่าย</li>
+  <li><b>เรียงลำดับเลเยอร์ให้ถูกต้อง:</b> เช่น ผ้าคลุมด้านหลังอยู่ใต้ตัวละคร ส่วนหมวกอยู่บนสุด</li>
+  <li><b>ใช้เส้นพาธและรูปทรงพื้นฐาน:</b> ในโปรแกรมเวกเตอร์ ใช้รูปทรงพื้นฐานและเครื่องมือปากกา สร้างชุดที่ขอบคมและแก้ไขได้</li>
+  <li><b>ใช้แพตเทิร์นและมาสก์:</b> ใส่ลายผ้าโดยตัดให้อยู่ในรูปชุดด้วย Clipping Mask โดยไม่ล้นขอบ</li>
+  <li><b>ทำชุดหลายสี:</b> เก็บสีชุดเป็นกลุ่มสี (Swatch) เพื่อเปลี่ยนสีทั้งชุดได้รวดเร็ว เหมาะกับเกมที่ผู้เล่นเลือกสีเองได้</li>
+  <li><b>ส่งออกเป็นชิ้น:</b> บันทึกเป็น PNG พื้นหลังโปร่งใสหรือ SVG แยกทีละชิ้น เพื่อให้นักพัฒนาเกมนำไปประกอบกับตัวละครได้</li>
+ </ul>
+ <div class="note"><b>ตัวอย่างในเกม:</b> เกมมักแบ่งเป็น "ช่องสวมใส่" เช่น หมวก เสื้อ รองเท้า อาวุธ แต่ละช่องใช้ภาพแยกกัน จึงทำให้ผู้เล่นเปลี่ยนชุดได้โดยไม่ต้องวาดตัวละครใหม่ทั้งตัว</div>
+</section>
+
+<section id="quiz" class="s3">
+ <h2><b>8</b>สรุปและทบทวน</h2>
+ <p>การออกแบบเสื้อผ้าและอุปกรณ์ที่ดีเริ่มจาก <b>แนวคิด</b> เลือก <b>รูปทรงและซิลลูเอต</b> ที่จำง่าย กำหนด <b>สี ลวดลาย วัสดุ</b> ให้สื่อบุคลิก ทำ <b>แผ่นข้อมูลชุด</b> แล้วสร้างด้วยโปรแกรมโดย <b>แยกเลเยอร์</b> เป็นชิ้น ลองตอบคำถามแล้วกดดูเฉลย</p>
+ <details><summary>1. เสื้อผ้าและอุปกรณ์ช่วยบอกอะไรเกี่ยวกับตัวละครได้บ้าง</summary><p>อาชีพ บทบาท ยุคสมัย สถานที่ บุคลิก และฐานะ</p></details>
+ <details><summary>2. ควรเลือกใช้ชุดสีของชุดไม่เกินกี่สี</summary><p>ไม่เกิน 3 สี คือสีหลัก สีรอง และสีเน้น</p></details>
+ <details><summary>3. ภาพอ้างอิง (Reference) ใช้ทำอะไร</summary><p>ใช้เป็นแรงบันดาลใจและข้อมูลจริงเพื่อนำมาดัดแปลง ไม่ใช่คัดลอก</p></details>
+ <details><summary>4. ทำไมจึงควรแยกเลเยอร์ของเสื้อผ้าและอุปกรณ์</summary><p>เพื่อแก้ไข สลับชุด เปลี่ยนสี และนำไปประกอบกับตัวละครได้ง่าย</p></details>
+ <details><summary>5. แผ่นข้อมูลชุด (Costume Sheet) ควรมีอะไรบ้าง</summary><p>ภาพชุดด้านหน้าและด้านหลัง รายละเอียดอุปกรณ์ รหัสสี และวัสดุ</p></details>
+ <div class="cta"><a class="btn" href="https://forms.gle/RDgS58Tymnby9RgN7" target="_blank" rel="noopener noreferrer">แบบฝึกหัดประจำบท</a></div>
+</section>
+</main>
+
+<footer>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</footer>
+<script>
+document.querySelectorAll('.ctl input').forEach(function(i){i.addEventListener('change',function(){document.getElementById(i.dataset.t).style.display=i.checked?'':'none'})});
+document.querySelectorAll('#sw button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('body').setAttribute('fill',b.dataset.c);document.querySelectorAll('#sw button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+</script>
+</body>
+</html>

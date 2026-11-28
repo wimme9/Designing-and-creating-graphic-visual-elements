@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หน่วยที่ 6 การรวบรวม ตรวจสอบ และนำเสนอผลงานกราฟิก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--ink:#1b1b22;--mute:#5a5a66;--card:#fff;--line:#1b1b22;--red:#e1261c;--blue:#1d4fd7;--yel:#ffc928;--grn:#12906a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a;--grn:#37c79a}}
+:root[data-theme="dark"]{--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a;--grn:#37c79a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:4px solid var(--line);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;padding:48px 22px}
+.hero .unit{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;font-weight:600;padding:4px 16px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:34em}
+.art{max-width:340px;width:100%;justify-self:center}
+.art svg{width:100%;height:auto;display:block}
+.btn{display:inline-block;margin-top:20px;background:var(--red);color:#fff;text-decoration:none;font-family:Prompt;font-weight:600;font-size:18px;padding:10px 26px;border:3px solid var(--line);border-radius:99px;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.cta{text-align:center;margin-top:24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--line);z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-family:Prompt;font-size:15px;padding:2px 12px;border:2px solid var(--line);border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--yel);color:#1b1b22;outline:none}
+section{padding:54px 0 8px}
+section h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+section h2 b{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:22px;border-radius:50%}
+.s2 h2 b,.s4 h2 b{background:var(--red)}.s3 h2 b,.s5 h2 b{background:var(--yel);color:#1b1b22}
+p{margin:0 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{background:var(--card);border:2px solid var(--line);padding:18px 20px;border-radius:6px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{font-size:16.5px;color:var(--mute);margin:0}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:22px 0}
+.flow .card{position:relative;border-width:3px}
+.flow .card:not(:last-child)::after{content:"";position:absolute;right:-30px;top:50%;margin-top:-12px;border-left:20px solid var(--line);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.flow .card b{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;padding:0 12px;border-radius:99px;margin-bottom:8px;font-size:15px}
+.note{border-left:8px solid var(--yel);background:var(--card);padding:14px 20px;margin:20px 0}
+ul{padding-left:1.2em;margin:0 0 14px}li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);font-size:16px}
+th,td{border:2px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-family:Prompt}
+.scroll{overflow-x:auto}
+.tree{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:16px 20px;font-family:ui-monospace,Menlo,Consolas,"Sarabun",monospace;font-size:15.5px;line-height:1.7;overflow-x:auto;margin:16px 0;white-space:pre}
+.chk{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px;margin:20px 0}
+.chk h3{font-size:18px;margin:14px 0 4px}.chk h3:first-of-type{margin-top:0}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:2px 0;font-size:17px;line-height:1.6}
+.chk input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--grn)}
+.chk input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.prog{margin-top:18px;padding-top:14px;border-top:2px dashed var(--line)}
+.pbar{height:18px;background:var(--bg);border:2px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s,background .3s}
+.pbar.done i{background:var(--grn)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);padding:12px 18px 12px 62px;position:relative;border-radius:6px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:Prompt;font-weight:600;display:grid;place-items:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:Prompt;font-weight:600}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:64px;background:var(--ink);color:var(--bg);text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-bottom,0px));font-family:Prompt;font-weight:600;font-size:18px;border-top:8px solid var(--yel)}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.art{max-width:260px}.flow{grid-template-columns:1fr;gap:34px}.flow .card:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-28px;margin:0 0 0 -12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid var(--line);border-bottom:0}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pbar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="unit">หน่วยที่ 6</span>
+   <h1>หน่วยที่ 6 การรวบรวม ตรวจสอบ และนำเสนอผลงานกราฟิก</h1>
+   <p>ผลงานที่ดีต้องถูกจัดเก็บเป็นระบบ ตรวจคุณภาพก่อนส่ง และนำเสนออย่างน่าสนใจ เรียนรู้ตั้งแต่การจัดไฟล์ การตรวจผลงาน การรับข้อเสนอแนะ จนถึงการสร้างแฟ้มสะสมผลงาน</p>
+    </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 300 240"><rect x="14" y="30" width="86" height="110" fill="#ffc928" stroke="var(--ink)" stroke-width="4"/><circle cx="57" cy="76" r="22" fill="#e1261c"/><rect x="28" y="106" width="58" height="8" fill="var(--ink)"/><rect x="107" y="14" width="86" height="110" fill="#1d4fd7" stroke="var(--ink)" stroke-width="4"/><path d="M122 110 L150 50 L178 110Z" fill="#ffc928"/><rect x="214" y="30" width="72" height="110" fill="#e1261c" stroke="var(--ink)" stroke-width="4"/><rect x="228" y="48" width="44" height="44" fill="#faf8f3"/><circle cx="150" cy="190" r="34" fill="#12906a" stroke="var(--ink)" stroke-width="4"/><path d="M132 190 L145 203 L170 176" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+ </div>
+</header>
+<nav aria-label="สารบัญ"><div class="wrap">
+ <a href="#overview">ภาพรวม</a><a href="#collect">รวบรวม</a><a href="#check">ตรวจสอบ</a><a href="#assess">ประเมิน</a><a href="#format">รูปแบบนำเสนอ</a><a href="#flow">ขั้นตอนนำเสนอ</a><a href="#skill">เทคนิค</a><a href="#portfolio">แฟ้มสะสมผลงาน</a><a href="#quiz">ทบทวน</a>
+</div></nav>
+
+<main class="wrap">
+<section id="overview" class="s1">
+ <h2><b>1</b>ภาพรวมของงานหลังการออกแบบ</h2>
+ <p>เมื่อสร้างผลงานเสร็จ ยังมีงานสำคัญอีก 3 ขั้นตอนที่ทำให้ผลงานมีคุณภาพและถูกมองเห็น</p>
+ <div class="flow">
+  <div class="card"><b>ขั้นที่ 1</b><h3>รวบรวม</h3><p>จัดเก็บไฟล์และข้อมูลของผลงานให้เป็นระบบ</p></div>
+  <div class="card"><b>ขั้นที่ 2</b><h3>ตรวจสอบ</h3><p>ตรวจความถูกต้อง ความสวยงาม และความตรงตามโจทย์</p></div>
+  <div class="card"><b>ขั้นที่ 3</b><h3>นำเสนอ</h3><p>เล่าผลงานให้ผู้ชมเข้าใจและเห็นคุณค่า</p></div>
+ </div>
+</section>
+
+<section id="collect" class="s2">
+ <h2><b>2</b>การรวบรวมผลงานกราฟิก</h2>
+ <p>ผลงานที่เก็บเป็นระบบช่วยให้ค้นหา แก้ไข และนำไปใช้ต่อได้ง่าย สิ่งที่ควรรวบรวมมีดังนี้</p>
+ <ul>
+  <li><b>ไฟล์ต้นฉบับ:</b> ไฟล์ที่แยกเลเยอร์ไว้แก้ไข เช่น .psd .ai .xcf</li>
+  <li><b>ไฟล์ใช้งาน:</b> ไฟล์ส่งออกพร้อมใช้ เช่น .png .jpg .svg ตามที่โจทย์กำหนด</li>
+  <li><b>ภาพร่างและกระบวนการทำงาน:</b> สเก็ตช์ แบบที่ไม่ได้เลือก และภาพหน้าจอระหว่างทำ ใช้เล่ากระบวนการคิดตอนนำเสนอ</li>
+  <li><b>ภาพอ้างอิงและแหล่งที่มา:</b> รายการภาพ ฟอนต์ และไฟล์สำเร็จรูปที่ใช้ พร้อมเงื่อนไขการใช้งาน</li>
+  <li><b>ข้อมูลประกอบผลงาน:</b> ชื่อผลงาน วันที่ เครื่องมือที่ใช้ แนวคิด และคำอธิบายสั้น ๆ</li>
+ </ul>
+ <p><b>ตัวอย่างการจัดโฟลเดอร์</b></p>
+ <div class="tree" role="img" aria-label="ตัวอย่างโครงสร้างโฟลเดอร์ผลงาน">unit1_poster_somchai/
+├─ 01_source/      ไฟล์ต้นฉบับแยกเลเยอร์
+├─ 02_export/      ไฟล์ส่งออก png jpg svg
+├─ 03_process/     ภาพร่างและภาพหน้าจอ
+├─ 04_reference/   ภาพอ้างอิงและรายการแหล่งที่มา
+└─ readme.txt      ชื่องาน แนวคิด เครื่องมือ วันที่</div>
+ <ul>
+  <li><b>ตั้งชื่อไฟล์เป็นระบบ:</b> เช่น poster_v1.png, poster_v2.png, poster_final.png ไม่ใช้ชื่อ "งานใหม่ล่าสุด2"</li>
+  <li><b>สำรองข้อมูล:</b> เก็บอย่างน้อย 2 ที่ เช่น ในเครื่องและบนคลาวด์ เพื่อป้องกันไฟล์สูญหาย</li>
+ </ul>
+</section>
+
+<section id="check" class="s3">
+ <h2><b>3</b>การตรวจสอบผลงานกราฟิก</h2>
+ <p>ก่อนส่งงานหรือนำเสนอ ควรตรวจผลงานให้ครบทุกด้าน ลองใช้รายการตรวจสอบด้านล่างกับผลงานของตนเอง ติ๊กข้อที่ผ่านแล้วดูความคืบหน้า</p>
+ <div class="chk" id="ck">
+  <h3>ด้านการออกแบบ</h3>
+  <label><input type="checkbox">มีจุดเด่นชัดเจน ผู้ชมรู้ว่าควรมองที่ไหนก่อน</label>
+  <label><input type="checkbox">การจัดวางสมดุลและมีพื้นที่ว่างเหมาะสม</label>
+  <label><input type="checkbox">ใช้สีไม่เกินชุดสีที่กำหนดและสื่ออารมณ์ถูกต้อง</label>
+  <label><input type="checkbox">รูปแบบตัวอักษรอ่านง่ายและไม่เกิน 2-3 แบบ</label>
+  <h3>ด้านความถูกต้อง</h3>
+  <label><input type="checkbox">ตรงตามโจทย์และกลุ่มเป้าหมาย</label>
+  <label><input type="checkbox">ตัวสะกด ข้อมูล วันที่ และตัวเลขถูกต้อง</label>
+  <h3>ด้านเทคนิค</h3>
+  <label><input type="checkbox">ขนาดและความละเอียดภาพตรงตามที่กำหนด</label>
+  <label><input type="checkbox">ชนิดไฟล์ถูกต้อง เปิดได้ และชื่อไฟล์เป็นระบบ</label>
+  <label><input type="checkbox">เลเยอร์ถูกจัดเรียงและตั้งชื่อชัดเจนในไฟล์ต้นฉบับ</label>
+  <h3>ด้านลิขสิทธิ์และจริยธรรม</h3>
+  <label><input type="checkbox">ภาพและฟอนต์ที่ใช้ได้รับอนุญาต และระบุแหล่งที่มาแล้ว</label>
+  <div class="prog"><b id="pt">ผ่าน 0 จาก 10 ข้อ</b><div class="pbar" id="pb"><i id="pf"></i></div><span id="pm">เริ่มตรวจสอบผลงานได้เลย</span></div>
+ </div>
+ <div class="note"><b>เคล็ดลับ:</b> พักสายตาสักครู่ก่อนตรวจ หรือพิมพ์ออกมา หรือดูบนจอเครื่องอื่น จะเห็นข้อผิดพลาดที่มองข้ามได้ง่ายขึ้น</div>
+</section>
+
+<section id="assess" class="s4">
+ <h2><b>4</b>เกณฑ์การประเมินและการรับข้อเสนอแนะ</h2>
+ <p>การประเมินผลงานควรมีเกณฑ์ที่ชัดเจน (Rubric) เพื่อให้ผู้ประเมินและผู้สร้างเข้าใจตรงกัน ตัวอย่างเกณฑ์ระดับ 4 ถึง 1 คะแนน</p>
+ <div class="scroll"><table>
+  <tr><th>เกณฑ์</th><th>ดีมาก (4)</th><th>ดี (3)</th><th>พอใช้ (2)</th><th>ปรับปรุง (1)</th></tr>
+  <tr><td>ความคิดสร้างสรรค์</td><td>แปลกใหม่ มีเอกลักษณ์ชัด</td><td>มีแนวคิดของตนเอง</td><td>คล้ายแบบอย่างเดิมมาก</td><td>ลอกแบบหรือไม่มีแนวคิด</td></tr>
+  <tr><td>การใช้หลักการออกแบบ</td><td>ใช้ถูกต้องครบถ้วน</td><td>ถูกต้องเป็นส่วนใหญ่</td><td>ถูกต้องบางส่วน</td><td>ยังไม่ถูกต้อง</td></tr>
+  <tr><td>ความถูกต้องด้านเทคนิค</td><td>ไฟล์และเลเยอร์ถูกต้องทั้งหมด</td><td>ผิดพลาดเล็กน้อย</td><td>ผิดพลาดหลายจุด</td><td>ใช้งานไม่ได้</td></tr>
+  <tr><td>ความสมบูรณ์ของผลงาน</td><td>ครบตามโจทย์และประณีต</td><td>ครบ ขาดความประณีตบางจุด</td><td>ขาดบางส่วน</td><td>ไม่เสร็จสมบูรณ์</td></tr>
+  <tr><td>การนำเสนอ</td><td>ชัดเจน น่าสนใจ ตอบคำถามได้ดี</td><td>ชัดเจน</td><td>ยังสับสนบางจุด</td><td>ไม่สามารถอธิบายได้</td></tr>
+ </table></div>
+ <h3 style="margin:22px 0 8px">การประเมินตนเองและการประเมินโดยเพื่อน</h3>
+ <ul>
+  <li><b>ประเมินตนเอง:</b> ตรวจผลงานตามเกณฑ์ ระบุจุดแข็ง จุดที่ต้องปรับปรุง และสิ่งที่จะทำให้ดีขึ้น</li>
+  <li><b>เพื่อนประเมิน (Peer Review):</b> ให้เพื่อนดูด้วยมุมมองผู้ชมจริง เริ่มจากชื่นชมจุดเด่นก่อน แล้วเสนอแนะจุดปรับปรุงอย่างเฉพาะเจาะจง เช่น "ตัวอักษรชื่องานเล็กไป อ่านไกล ๆ ยาก" ไม่ใช่ "ไม่สวย"</li>
+  <li><b>รับฟังและปรับปรุง:</b> เลือกข้อเสนอแนะที่ตรงกับเป้าหมายของงาน แล้วบันทึกเวอร์ชันก่อนและหลังแก้ไข</li>
+ </ul>
+</section>
+
+<section id="format" class="s5">
+ <h2><b>5</b>รูปแบบการนำเสนอผลงาน</h2>
+ <p>เลือกรูปแบบให้เหมาะกับผู้ชมและโอกาส</p>
+ <div class="grid">
+  <div class="card"><h3>สไลด์นำเสนอ</h3><p>เหมาะกับการนำเสนอหน้าชั้นเรียนหรือการประชุม เล่าตามลำดับขั้นตอน</p></div>
+  <div class="card"><h3>แฟ้มสะสมผลงานดิจิทัล</h3><p>รวมผลงานหลายชิ้นเป็นไฟล์ PDF หรือเว็บไซต์ เหมาะส่งสมัครเรียนหรือสมัครงาน</p></div>
+  <div class="card"><h3>เว็บไซต์และสื่อสังคมออนไลน์</h3><p>เข้าถึงผู้ชมวงกว้าง ต้องปรับขนาดภาพให้เหมาะกับแต่ละแพลตฟอร์ม</p></div>
+  <div class="card"><h3>นิทรรศการ</h3><p>จัดแสดงผลงานจริงหรือบนจอ ต้องมีป้ายชื่อและคำอธิบายสั้น ๆ ข้างผลงาน</p></div>
+ </div>
+</section>
+
+<section id="flow" class="s1">
+ <h2><b>6</b>ขั้นตอนการนำเสนอผลงาน</h2>
+ <ol class="steps">
+  <li><b>แนะนำตัวและชื่อผลงาน</b> บอกชื่อ ชื่อผลงาน และสิ่งที่ผู้ชมจะได้เห็น</li>
+  <li><b>โจทย์และแนวคิด</b> อธิบายว่าผลงานทำเพื่อใคร มีวัตถุประสงค์อะไร และได้แรงบันดาลใจจากอะไร</li>
+  <li><b>กระบวนการออกแบบ</b> แสดงภาพร่าง ชุดสี ตัวเลือกที่ผ่านมา และเหตุผลที่เลือกแบบสุดท้าย</li>
+  <li><b>ผลงานสุดท้าย</b> แสดงภาพชัดและใหญ่ อธิบายจุดเด่นและหลักการออกแบบที่ใช้</li>
+  <li><b>สิ่งที่ได้เรียนรู้และข้อปรับปรุง</b> บอกปัญหาที่พบ วิธีแก้ และสิ่งที่จะพัฒนาต่อ</li>
+  <li><b>สรุปและตอบคำถาม</b> สรุปประเด็นสำคัญ ขอบคุณผู้ชม และเปิดให้ซักถาม</li>
+ </ol>
+</section>
+
+<section id="skill" class="s2">
+ <h2><b>7</b>เทคนิคการออกแบบสไลด์และการพูดนำเสนอ</h2>
+ <div class="grid">
+  <div class="card"><h3>สไลด์</h3><ul style="margin:6px 0 0;font-size:16.5px;color:var(--mute)"><li>หนึ่งสไลด์ต่อหนึ่งประเด็น</li><li>ข้อความสั้น ภาพใหญ่ชัด</li><li>ตัวอักษรใหญ่พอให้อ่านได้ทั้งห้อง</li><li>ใช้ชุดสีและตัวอักษรเดียวกันทั้งชุด</li><li>ตัวอักษรตัดกับพื้นหลังชัดเจน</li></ul></div>
+  <div class="card"><h3>การพูด</h3><ul style="margin:6px 0 0;font-size:16.5px;color:var(--mute)"><li>ซ้อมและจับเวลาก่อนวันจริง</li><li>พูดชัด ไม่เร็วเกินไป</li><li>สบตาผู้ชม ไม่อ่านตามสไลด์ทั้งหมด</li><li>เล่าเหตุผลเบื้องหลังการตัดสินใจ</li><li>ใช้ภาษาที่ผู้ชมเข้าใจง่าย</li></ul></div>
+  <div class="card"><h3>การเตรียมความพร้อม</h3><ul style="margin:6px 0 0;font-size:16.5px;color:var(--mute)"><li>ทดสอบอุปกรณ์และไฟล์ก่อนเริ่ม</li><li>เตรียมไฟล์สำรองในแฟลชไดร์ฟหรือคลาวด์</li><li>คาดเดาคำถามและเตรียมคำตอบ</li><li>ยอมรับข้อเสนอแนะอย่างเปิดใจ</li></ul></div>
+ </div>
+</section>
+
+<section id="portfolio" class="s3">
+ <h2><b>8</b>การสร้างแฟ้มสะสมผลงาน (Portfolio)</h2>
+ <p>แฟ้มสะสมผลงานคือการรวบรวมผลงานที่ดีที่สุดเพื่อแสดงความสามารถของผู้สร้าง ใช้ประกอบการศึกษาต่อหรือสมัครงาน</p>
+ <ul>
+  <li><b>เลือกคุณภาพมากกว่าปริมาณ:</b> คัดเฉพาะผลงานที่ดีที่สุดและหลากหลายประเภท เช่น โปสเตอร์ ตัวละคร ฉาก และเกม</li>
+  <li><b>มีหน้าปกและสารบัญ:</b> ออกแบบให้สอดคล้องกับสไตล์ของตนเอง</li>
+  <li><b>ใส่ข้อมูลประกอบแต่ละชิ้น:</b> ชื่อผลงาน แนวคิด เครื่องมือที่ใช้ บทบาทของตน และภาพกระบวนการทำงานสั้น ๆ</li>
+  <li><b>จัดลำดับให้น่าสนใจ:</b> เริ่มด้วยผลงานที่เด่นที่สุดและจบด้วยผลงานที่ประทับใจ</li>
+  <li><b>มีข้อมูลติดต่อ:</b> ชื่อ ช่องทางติดต่อ และลิงก์ผลงานออนไลน์ (ถ้ามี)</li>
+  <li><b>ปรับปรุงสม่ำเสมอ:</b> เพิ่มผลงานใหม่และนำชิ้นที่ด้อยกว่าออก</li>
+ </ul>
+</section>
+
+<section id="quiz" class="s4">
+ <h2><b>9</b>สรุปและทบทวน</h2>
+ <p>งานกราฟิกที่สมบูรณ์ต้อง <b>รวบรวม</b> ไฟล์ให้เป็นระบบ <b>ตรวจสอบ</b> คุณภาพทุกด้าน รับ <b>ข้อเสนอแนะ</b> เพื่อปรับปรุง และ <b>นำเสนอ</b> อย่างชัดเจน ลองตอบคำถามแล้วกดดูเฉลย</p>
+ <details><summary>1. งานหลังการออกแบบมี 3 ขั้นตอนอะไรบ้าง</summary><p>รวบรวม ตรวจสอบ และนำเสนอผลงาน</p></details>
+ <details><summary>2. ไฟล์ต้นฉบับกับไฟล์ใช้งานต่างกันอย่างไร</summary><p>ไฟล์ต้นฉบับเก็บเลเยอร์ไว้แก้ไขได้ ส่วนไฟล์ใช้งานคือไฟล์ที่ส่งออกพร้อมใช้ เช่น PNG JPG SVG</p></details>
+ <details><summary>3. การตรวจสอบผลงานควรตรวจด้านใดบ้าง</summary><p>ด้านการออกแบบ ความถูกต้อง เทคนิค และลิขสิทธิ์</p></details>
+ <details><summary>4. การให้ข้อเสนอแนะที่ดีควรทำอย่างไร</summary><p>ชื่นชมจุดเด่นก่อน แล้วเสนอแนะจุดปรับปรุงอย่างเฉพาะเจาะจงและสุภาพ</p></details>
+ <details><summary>5. แฟ้มสะสมผลงานที่ดีควรมีอะไรบ้าง</summary><p>ผลงานที่ดีที่สุดและหลากหลาย หน้าปกและสารบัญ ข้อมูลประกอบแต่ละชิ้น และข้อมูลติดต่อ</p></details>
+ <div class="cta"><a class="btn" href="https://forms.gle/1yTSowVPnP3x4MTR7" target="_blank" rel="noopener noreferrer">แบบฝึกหัดประจำบท</a></div>
+</section>
+</main>
+
+<footer>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</footer>
+<script>
+var bx=document.querySelectorAll('#ck input'),n=bx.length;
+function upd(){var c=0;bx.forEach(function(x){if(x.checked)c++});
+document.getElementById('pt').textContent='ผ่าน '+c+' จาก '+n+' ข้อ';
+document.getElementById('pf').style.width=(c/n*100)+'%';
+document.getElementById('pb').classList.toggle('done',c===n);
+document.getElementById('pm').textContent=c===n?'ผ่านครบทุกข้อ ผลงานพร้อมนำเสนอแล้ว':c===0?'เริ่มตรวจสอบผลงานได้เลย':'ตรวจต่อจนครบทุกข้อก่อนนำเสนอ'}
+bx.forEach(function(x){x.addEventListener('change',upd)});
+</script>
+</body>
+</html>

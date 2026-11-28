@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--ink:#1b1b22;--mute:#5a5a66;--card:#fff;--line:#1b1b22;--red:#e1261c;--blue:#1d4fd7;--yel:#ffc928;--grn:#12906a;--pur:#6b2fa0;--org:#f07a1a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a;--grn:#37c79a;--pur:#a77be0;--org:#ff9a45}}
+:root[data-theme="dark"]{--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a;--grn:#37c79a;--pur:#a77be0;--org:#ff9a45}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px;line-height:1.8;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{border-bottom:4px solid var(--line);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:52px 22px}
+.hero .tag{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;font-weight:600;padding:4px 16px;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5.2vw,56px);font-weight:800}
+.hero p{color:var(--mute);margin:16px 0 0;max-width:32em;font-size:19px}
+.art{max-width:340px;width:100%;justify-self:center}
+.art svg{width:100%;height:auto;display:block}
+main{flex:1}
+.head{padding:52px 0 8px}
+.head h2{font-size:clamp(24px,3.6vw,34px);font-weight:800}
+.head p{color:var(--mute);margin:6px 0 0}
+.units{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.units a{display:flex;flex-direction:column;height:100%;background:var(--card);color:var(--ink);text-decoration:none;border:3px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:6px 6px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.units a:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--c)}
+.units a:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+.top{background:var(--c);display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:3px solid var(--line)}
+.top b{font-family:Prompt;font-weight:800;font-size:20px;color:#fff}
+.top svg{width:64px;height:64px;flex:none}
+.u2 .top b,.u3 .top b{color:#1b1b22}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.body h3{font-size:20px;margin-bottom:6px}
+.body p{color:var(--mute);font-size:16.5px;margin:0 0 14px;line-height:1.7}
+.go{margin-top:auto;font-family:Prompt;font-weight:600;font-size:16px}
+.go::after{content:" \203A";color:var(--c);font-size:22px}
+.u1{--c:var(--blue)}.u2{--c:var(--yel)}.u3{--c:var(--red)}.u4{--c:var(--grn)}.u5{--c:var(--pur)}.u6{--c:var(--org)}
+.u4 .top b,.u5 .top b,.u6 .top b,.u1 .top b,.u3 .top b{color:#fff}
+.u2 .top b{color:#1b1b22}
+footer{margin-top:72px;background:var(--ink);color:var(--bg);text-align:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));font-family:Prompt;font-weight:600;font-size:16px;border-top:8px solid var(--yel)}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding:36px 22px}.art{max-width:240px}body{font-size:17px}.units{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.units a{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="tag">คลังบทเรียนและสื่อการสอนออนไลน์</span>
+   <h1>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</h1>
+   <p>รวมบทเรียนทั้ง 6 หน่วย ตั้งแต่พื้นฐานการออกแบบ การสร้างตัวละคร ฉาก และกราฟิกเกม ไปจนถึงการนำเสนอผลงาน พร้อมแบบฝึกหัดประจำบท</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 300 300"><circle cx="110" cy="110" r="90" fill="#ffc928" stroke="#1b1b22" stroke-width="5"/><rect x="150" y="90" width="130" height="130" fill="#1d4fd7" stroke="#1b1b22" stroke-width="5"/><path d="M40 280 L110 170 L180 280Z" fill="#e1261c" stroke="#1b1b22" stroke-width="5" stroke-linejoin="round"/><circle cx="222" cy="240" r="34" fill="#12906a" stroke="#1b1b22" stroke-width="5"/><path d="M20 60 L150 20" stroke="#1b1b22" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="104" r="9" fill="#1b1b22"/><circle cx="128" cy="104" r="9" fill="#1b1b22"/><path d="M88 132 Q110 154 132 132" stroke="#1b1b22" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="head">
+  <h2>หน่วยการเรียนทั้งหมด</h2>
+  <p>เลือกหน่วยที่ต้องการเพื่อเข้าสู่บทเรียน</p>
+ </div>
+ <ul class="units">
+  <li><a class="u1" href="unit1.html">
+   <div class="top"><b>หน่วยที่ 1</b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="22" r="12" fill="#ffc928" stroke="#1b1b22" stroke-width="3"/><rect x="34" y="10" width="22" height="22" fill="#e1261c" stroke="#1b1b22" stroke-width="3"/><path d="M12 56 L32 36 L52 56Z" fill="#fff" stroke="#1b1b22" stroke-width="3" stroke-linejoin="round"/></svg></div>
+   <div class="body"><h3>พื้นฐานการออกแบบองค์ประกอบกราฟิก</h3><p>องค์ประกอบ หลักการออกแบบ ทฤษฎีสี ตัวอักษร และชนิดของภาพ</p><span class="go">เข้าสู่บทเรียน</span></div>
+  </a></li>
+  <li><a class="u2" href="unit2.html">
+   <div class="top"><b>หน่วยที่ 2</b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="18" fill="#fff" stroke="#1b1b22" stroke-width="3"/><circle cx="25" cy="22" r="3" fill="#1b1b22"/><circle cx="39" cy="22" r="3" fill="#1b1b22"/><path d="M24 31 Q32 38 40 31" stroke="#1b1b22" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="18" y="44" width="28" height="16" rx="6" fill="#1d4fd7" stroke="#1b1b22" stroke-width="3"/></svg></div>
+   <div class="body"><h3>การออกแบบและสร้างตัวละคร</h3><p>รูปทรง บุคลิก สี สัดส่วน ขั้นตอนการออกแบบ และการสร้างด้วยโปรแกรม</p><span class="go">เข้าสู่บทเรียน</span></div>
+  </a></li>
+  <li><a class="u3" href="unit3.html">
+   <div class="top"><b>หน่วยที่ 3</b><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28 L32 4 L44 28Z" fill="#ffc928" stroke="#1b1b22" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="26" width="40" height="8" rx="4" fill="#ffc928" stroke="#1b1b22" stroke-width="3"/><path d="M20 40 L32 36 L44 40 L52 52 L44 56 L42 50 V62 H22 V50 L20 56 L12 52Z" fill="#fff" stroke="#1b1b22" stroke-width="3" stroke-linejoin="round"/></svg></div>
+   <div class="body"><h3>การออกแบบและสร้างเสื้อผ้าและอุปกรณ์ตัวละคร</h3><p>แนวคิดของชุด ซิลลูเอต สี ลวดลาย วัสดุ และการแยกเลเยอร์</p><span class="go">เข้าสู่บทเรียน</span></div>
+  </a></li>
+  <li><a class="u4" href="unit4.html">
+   <div class="top"><b>หน่วยที่ 4</b><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="6" width="58" height="52" fill="#8ecbff" stroke="#1b1b22" stroke-width="3"/><circle cx="46" cy="20" r="7" fill="#ffc928"/><path d="M3 44 L20 24 L34 40 L46 30 L61 44 V58 H3Z" fill="#fff" stroke="#1b1b22" stroke-width="3" stroke-linejoin="round"/></svg></div>
+   <div class="body"><h3>การออกแบบและสร้างฉาก</h3><p>ระยะภาพ การจัดองค์ประกอบ สี แสง บรรยากาศ และการสร้างฉาก</p><span class="go">เข้าสู่บทเรียน</span></div>
+  </a></li>
+  <li><a class="u5" href="unit5.html">
+   <div class="top"><b>หน่วยที่ 5</b><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="56" height="34" rx="14" fill="#fff" stroke="#1b1b22" stroke-width="3"/><path d="M18 26 V40 M11 33 H25" stroke="#1b1b22" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="28" r="4" fill="#e1261c"/><circle cx="50" cy="36" r="4" fill="#1d4fd7"/></svg></div>
+   <div class="body"><h3>การออกแบบและสร้างองค์ประกอบกราฟิกสำหรับงานเกม</h3><p>สไตล์ภาพ UI และ HUD สไปรต์ ข้อกำหนดไฟล์ และลิขสิทธิ์</p><span class="go">เข้าสู่บทเรียน</span></div>
+  </a></li>
+  <li><a class="u6" href="unit6.html">
+   <div class="top"><b>หน่วยที่ 6</b><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" fill="#fff" stroke="#1b1b22" stroke-width="3"/><path d="M20 34 L29 43 L46 22" stroke="#12906a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="body"><h3>การรวบรวม ตรวจสอบ และนำเสนอผลงานกราฟิก</h3><p>จัดเก็บผลงาน ตรวจคุณภาพ รับข้อเสนอแนะ นำเสนอ และสร้างแฟ้มสะสมผลงาน</p><span class="go">เข้าสู่บทเรียน</span></div>
+  </a></li>
+ </ul>
+</main>
+
+<footer>© 2026 ห้องเรียนครูวิมมี่ | รายวิชา การออกแบบและสร้างองค์ประกอบกราฟิก</footer>
+</body>
+</html>

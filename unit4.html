@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หน่วยที่ 4 การออกแบบและสร้างฉาก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--ink:#1b1b22;--mute:#5a5a66;--card:#fff;--line:#1b1b22;--red:#e1261c;--blue:#1d4fd7;--yel:#ffc928;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a}}
+:root[data-theme="dark"]{--bg:#14141a;--ink:#f2f0ea;--mute:#a8a8b4;--card:#1e1e27;--line:#f2f0ea;--red:#ff4a3d;--blue:#6b92ff;--yel:#ffd54a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:4px solid var(--line);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:48px 22px}
+.hero .unit{display:inline-block;background:var(--ink);color:var(--bg);font-family:Prompt;font-weight:600;padding:4px 16px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5.4vw,58px);font-weight:800}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:34em}
+.art{width:100%;justify-self:center}
+.art svg{width:100%;height:auto;display:block;border:4px solid var(--line);border-radius:8px}
+.btn{display:inline-block;margin-top:20px;background:var(--red);color:#fff;text-decoration:none;font-family:Prompt;font-weight:600;font-size:18px;padding:10px 26px;border:3px solid var(--line);border-radius:99px;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.cta{text-align:center;margin-top:24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--line);z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-family:Prompt;font-size:15px;padding:2px 12px;border:2px solid var(--line);border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--yel);color:#1b1b22;outline:none}
+section{padding:54px 0 8px}
+section h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+section h2 b{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:22px;border-radius:50%}
+.s2 h2 b,.s4 h2 b{background:var(--red)}.s3 h2 b,.s5 h2 b{background:var(--yel);color:#1b1b22}
+p{margin:0 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{background:var(--card);border:2px solid var(--line);padding:18px 20px;border-radius:6px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card svg{width:100%;height:100px;display:block;margin-bottom:8px}
+.card p{font-size:16.5px;color:var(--mute);margin:0}
+.note{border-left:8px solid var(--yel);background:var(--card);padding:14px 20px;margin:20px 0}
+ul{padding-left:1.2em;margin:0 0 14px}li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);font-size:16.5px}
+th,td{border:2px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-family:Prompt}
+.scroll{overflow-x:auto}
+.lab{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:18px;margin:20px 0}
+.lab svg{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px}
+.ctl h3{font-size:16px;width:100%;margin:0}
+.ctl label{display:inline-flex;align-items:center;gap:8px;margin-right:12px;cursor:pointer;font-size:17px}
+.ctl input{width:20px;height:20px;accent-color:var(--red)}
+.tm button{font-family:Prompt;font-size:15px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:2px 16px;margin-right:8px;cursor:pointer}
+.tm button[aria-pressed="true"]{background:var(--yel);color:#1b1b22}
+.tm button:focus-visible,.ctl input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);padding:12px 18px 12px 62px;position:relative;border-radius:6px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:Prompt;font-weight:600;display:grid;place-items:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:Prompt;font-weight:600}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:64px;background:var(--ink);color:var(--bg);text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-bottom,0px));font-family:Prompt;font-weight:600;font-size:18px;border-top:8px solid var(--yel)}
+@media (max-width:720px){.hero{grid-template-columns:1fr}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="unit">หน่วยที่ 4</span>
+   <h1>หน่วยที่ 4 การออกแบบและสร้างฉาก</h1>
+   <p>ฉากคือโลกที่ตัวละครอาศัยอยู่ ช่วยบอกสถานที่ เวลา และอารมณ์ของเรื่อง เรียนรู้การแบ่งระยะภาพ การจัดองค์ประกอบ สี แสง และการสร้างฉากด้วยโปรแกรมกราฟิก</p>
+    </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#8ecbff"/><circle cx="310" cy="64" r="28" fill="#ffd54a"/><path d="M0 170 L70 90 L130 150 L200 70 L280 160 L340 110 L400 170 V260 H0Z" fill="#7f9fd0"/><path d="M0 200 Q90 140 180 190 T400 180 V260 H0Z" fill="#4aa36a"/><path d="M0 232 Q120 200 240 226 T400 218 V260 H0Z" fill="#2e7d4f"/><g fill="#1f5d3a"><path d="M40 232 L58 176 L76 232Z"/><path d="M62 232 L84 160 L106 232Z"/></g><rect x="270" y="190" width="56" height="42" fill="#e1261c"/><path d="M262 192 L298 160 L334 192Z" fill="#1b1b22"/></svg>
+  </div>
+ </div>
+</header>
+<nav aria-label="สารบัญ"><div class="wrap">
+ <a href="#meaning">ความสำคัญ</a><a href="#types">ประเภท</a><a href="#layers">ระยะภาพ</a><a href="#compose">การจัดองค์ประกอบ</a><a href="#light">สีและแสง</a><a href="#process">ขั้นตอน</a><a href="#digital">สร้างด้วยโปรแกรม</a><a href="#quiz">ทบทวน</a>
+</div></nav>
+
+<main class="wrap">
+<section id="meaning" class="s1">
+ <h2><b>1</b>ความหมายและความสำคัญของฉาก</h2>
+ <p>ฉาก (Scene หรือ Background) คือภาพพื้นหลังและสภาพแวดล้อมที่เกิดเหตุการณ์ในเรื่อง เช่น ป่า ห้องเรียน เมือง หรือท้องอวกาศ นักออกแบบต้องสร้างฉากให้ทั้งสวยงามและช่วยเล่าเรื่องไปพร้อมกัน</p>
+ <div class="grid">
+  <div class="card"><h3>บอกสถานที่และเวลา</h3><p>ผู้ชมรู้ได้ทันทีว่าอยู่ที่ไหน ยุคใด เช้าหรือค่ำ ฤดูอะไร</p></div>
+  <div class="card"><h3>สร้างอารมณ์</h3><p>ฉากมืดครึ้มให้ความตึงเครียด ฉากสว่างสดใสให้ความสุข</p></div>
+  <div class="card"><h3>นำสายตาไปหาจุดสำคัญ</h3><p>ฉากที่ดีต้องไม่แย่งความเด่นจากตัวละคร แต่ช่วยส่งให้ตัวละครเด่นขึ้น</p></div>
+  <div class="card"><h3>เสริมเรื่องราว</h3><p>รายละเอียดเล็ก ๆ เช่น รอยเท้า ป้ายเก่า บอกเรื่องราวที่เกิดขึ้นมาก่อน</p></div>
+ </div>
+</section>
+
+<section id="types" class="s2">
+ <h2><b>2</b>ประเภทของฉาก</h2>
+ <div class="scroll"><table>
+  <tr><th>ประเภท</th><th>ลักษณะ</th><th>ตัวอย่าง</th></tr>
+  <tr><td>ฉากภายใน</td><td>เหตุการณ์เกิดในอาคาร ต้องคิดผนัง พื้น เฟอร์นิเจอร์ และแสงจากหน้าต่างหรือโคมไฟ</td><td>ห้องนอน ห้องเรียน ถ้ำ</td></tr>
+  <tr><td>ฉากภายนอก</td><td>เหตุการณ์เกิดกลางแจ้ง ต้องคิดท้องฟ้า ภูมิประเทศ ต้นไม้ และสภาพอากาศ</td><td>ป่า ทะเล ถนน</td></tr>
+  <tr><td>ฉากธรรมชาติ</td><td>ภูเขา ป่า ทุ่งนา แม่น้ำ มีเส้นโค้งและรูปทรงอิสระ</td><td>ทุ่งหญ้า ชายหาด</td></tr>
+  <tr><td>ฉากเมืองและสถาปัตยกรรม</td><td>อาคาร ถนน ป้าย มีเส้นตรงและเปอร์สเปกทีฟชัดเจน</td><td>ตลาด ย่านเมืองเก่า</td></tr>
+  <tr><td>ฉากแฟนตาซีและไซไฟ</td><td>โลกจินตนาการ ใช้สีและรูปทรงที่ไม่มีในโลกจริงเพื่อสร้างความแปลกตา</td><td>ปราสาทลอยฟ้า ยานอวกาศ</td></tr>
+ </table></div>
+ <p><b>ฉากในเกม 2 มิติ</b> พบบ่อย 2 แบบ คือ <b>มุมมองด้านข้าง (Side-scrolling)</b> ที่ฉากเลื่อนไปทางซ้ายขวา และ <b>มุมมองจากด้านบน (Top-down)</b> ที่เห็นพื้นที่จากบนลงล่าง</p>
+</section>
+
+<section id="layers" class="s3">
+ <h2><b>3</b>ระยะภาพ: หน้า กลาง หลัง</h2>
+ <p>ฉากที่มีความลึกมักแบ่งเป็น 3 ระยะ ช่วยให้ภาพ 2 มิติดูมีมิติ และทำให้นักออกแบบแยกทำงานเป็นชั้นได้ง่าย</p>
+ <ul>
+  <li><b>ระยะหลัง (Background):</b> ท้องฟ้า ภูเขาไกล ดวงอาทิตย์ รายละเอียดน้อย สีจางและอมฟ้า</li>
+  <li><b>ระยะกลาง (Middle ground):</b> พื้นที่ที่ตัวละครเคลื่อนไหว เช่น เนินเขา ต้นไม้ อาคาร รายละเอียดปานกลาง</li>
+  <li><b>ระยะหน้า (Foreground):</b> สิ่งที่อยู่ใกล้ผู้ชมที่สุด เช่น พุ่มไม้ ใบไม้ ขอบหน้าต่าง สีเข้มและคมชัด ใช้กรอบภาพ</li>
+ </ul>
+ <p>ลองปิด-เปิดแต่ละระยะ และเปลี่ยนช่วงเวลา เพื่อดูว่าฉากเปลี่ยนไปอย่างไร</p>
+ <div class="lab">
+  <svg id="sc" viewBox="0 0 400 240" role="img" aria-label="ฉากตัวอย่าง แบ่ง 3 ระยะ">
+   <rect id="sky" width="400" height="240" fill="#8ecbff"/>
+   <g id="stars" style="display:none" fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="150" cy="50" r="1.6"/><circle cx="230" cy="24" r="2"/><circle cx="340" cy="44" r="1.8"/><circle cx="290" cy="80" r="1.5"/></g>
+   <g id="far"><circle id="sun" cx="320" cy="60" r="26" fill="#ffd54a"/><path id="m1" d="M0 160 L60 90 L120 140 L190 66 L260 150 L330 100 L400 160 V240 H0Z" fill="#7f9fd0"/></g>
+   <g id="mid"><path id="m2" d="M0 190 Q90 130 180 178 T400 170 V240 H0Z" fill="#4aa36a"/><g id="t2" fill="#2e7d4f"><path d="M50 190 L68 140 L86 190Z"/><path d="M300 180 L322 124 L344 180Z"/></g></g>
+   <g id="near"><path id="g" d="M0 224 Q120 192 240 216 T400 208 V240 H0Z" fill="#2e7d4f"/><g id="fg" fill="#1f5d3a"><circle cx="30" cy="236" r="26"/><circle cx="60" cy="240" r="20"/><circle cx="360" cy="238" r="28"/></g><rect x="160" y="182" width="52" height="40" fill="#e1261c"/><path d="M152 184 L186 154 L220 184Z" fill="#1b1b22"/></g>
+  </svg>
+  <div class="ctl">
+   <h3>แสดงระยะภาพ</h3>
+   <div><label><input type="checkbox" data-l="far" checked>ระยะหลัง</label><label><input type="checkbox" data-l="mid" checked>ระยะกลาง</label><label><input type="checkbox" data-l="near" checked>ระยะหน้า</label></div>
+   <h3>ช่วงเวลา</h3>
+   <div class="tm" id="tm"><button type="button" aria-pressed="true" data-t="day">กลางวัน</button><button type="button" aria-pressed="false" data-t="dusk">เย็น</button><button type="button" aria-pressed="false" data-t="night">กลางคืน</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="compose" class="s4">
+ <h2><b>4</b>หลักการจัดองค์ประกอบฉาก</h2>
+ <div class="grid">
+  <div class="card"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="4" y="4" width="112" height="92" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M41 4V96M79 4V96M4 35V35M4 35H116M4 66H116" stroke="var(--mute)" stroke-width="1.5"/><circle cx="79" cy="35" r="8" fill="var(--red)"/></svg><h3>กฎสามส่วน</h3><p>แบ่งภาพเป็น 3 ส่วนทั้งแนวนอนและแนวตั้ง วางจุดเด่นบนจุดตัดเพื่อให้ภาพน่าดู</p></div>
+  <div class="card"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M0 100 L60 40 M120 100 L60 40 M30 100 L60 40 M90 100 L60 40" stroke="var(--blue)" stroke-width="3"/><circle cx="60" cy="38" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/></svg><h3>เส้นนำสายตา</h3><p>ถนน แม่น้ำ หรือรั้ว ที่พุ่งไปหาจุดเด่น ช่วยพาสายตาผู้ชมไปยังตัวละครหรือสิ่งสำคัญ</p></div>
+  <div class="card"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M10 90 L60 40 L110 90 M10 90 H110" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M30 90 V60 L60 48 L90 60 V90Z" fill="var(--red)" opacity=".8"/><circle cx="60" cy="40" r="3" fill="var(--ink)"/></svg><h3>เปอร์สเปกทีฟ</h3><p>ทำให้ของที่อยู่ไกลเล็กลงและเส้นบรรจบที่จุดรวมสายตา (Vanishing Point) สร้างความลึกของฉาก</p></div>
+ </div>
+ <ul>
+  <li><b>เว้นพื้นที่ให้ตัวละคร:</b> ฉากต้องมีพื้นที่ว่างที่ตัวละครยืนหรือเคลื่อนไหวได้ ไม่ใส่รายละเอียดแน่นจนตัวละครกลืนไป</li>
+  <li><b>สมดุล:</b> ถ่วงน้ำหนักซ้ายขวา เช่น มีต้นไม้ใหญ่ด้านหนึ่ง ถ่วงด้วยบ้านหรือภูเขาอีกด้าน</li>
+  <li><b>ความหนาแน่นของรายละเอียด:</b> ใส่รายละเอียดมากตรงจุดสนใจ และลดลงในส่วนอื่น</li>
+  <li><b>ความต่อเนื่อง:</b> ถ้าฉากจะวนต่อกันในเกม ต้องออกแบบขอบซ้ายขวาให้ต่อกันได้เนียน</li>
+ </ul>
+</section>
+
+<section id="light" class="s5">
+ <h2><b>5</b>สี แสง และบรรยากาศ</h2>
+ <ul>
+  <li><b>โทนสีสื่ออารมณ์:</b> โทนอุ่น (ส้ม เหลือง แดง) อบอุ่นและมีชีวิตชีวา โทนเย็น (น้ำเงิน เขียว ม่วง) สงบ เหงา หรือลึกลับ</li>
+  <li><b>ช่วงเวลา:</b> เช้าสีอ่อนนวล กลางวันสว่างสด เย็นส้มอมม่วง กลางคืนน้ำเงินเข้ม มีแสงจากดวงจันทร์หรือโคมไฟ</li>
+  <li><b>ทิศทางแสงและเงา:</b> กำหนดแหล่งกำเนิดแสงก่อน แล้วให้เงาทอดไปด้านตรงข้ามทุกชิ้นในฉากเหมือนกัน</li>
+  <li><b>บรรยากาศ (Atmospheric Perspective):</b> ของที่อยู่ไกลจะจาง สีอ่อนลง และอมฟ้า ของที่อยู่ใกล้จะเข้มและคมชัด ช่วยเพิ่มความลึก</li>
+  <li><b>ความต่างของตัวละครกับฉาก:</b> สีฉากควรลดความสดและความเข้มกว่าตัวละคร เพื่อให้ตัวละครเด่นขึ้น</li>
+ </ul>
+ <div class="note"><b>จำง่าย ๆ:</b> ไกลจาง ใกล้เข้ม ฉากสงบ ตัวละครเด่น</div>
+</section>
+
+<section id="process" class="s1">
+ <h2><b>6</b>ขั้นตอนการออกแบบฉาก</h2>
+ <ol class="steps">
+  <li><b>วิเคราะห์โจทย์และเรื่องราว</b> กำหนดสถานที่ เวลา อารมณ์ และสิ่งที่ฉากต้องเล่า</li>
+  <li><b>รวบรวมภาพอ้างอิง</b> ค้นหาสถานที่จริง ภาพถ่าย และงานศิลปะ แล้วจดสีและรายละเอียดสำคัญ</li>
+  <li><b>ร่างภาพเล็ก (Thumbnail)</b> วาดภาพเล็ก ๆ หลายแบบ โดยเน้นการจัดวางระยะภาพและจุดเด่น เลือกแบบที่ดีที่สุด</li>
+  <li><b>วางโครงฉาก</b> กำหนดเส้นขอบฟ้า จุดรวมสายตา และขนาดสิ่งของในแต่ละระยะ</li>
+  <li><b>ลงสีพื้นฐาน</b> ลงสีเป็นก้อนใหญ่ตามระยะ แล้วกำหนดโทนสีรวมและแสง</li>
+  <li><b>ใส่รายละเอียดและแสงเงา</b> เก็บรายละเอียดที่จุดสนใจ เพิ่มเงา แสงสะท้อน และพื้นผิว</li>
+  <li><b>ทดสอบกับตัวละคร</b> วางตัวละครลงในฉาก ตรวจว่าตัวละครเด่นและฉากไม่รบกวนสายตา แล้วปรับแก้</li>
+ </ol>
+</section>
+
+<section id="digital" class="s2">
+ <h2><b>7</b>การสร้างฉากด้วยโปรแกรมกราฟิก</h2>
+ <ul>
+  <li><b>แยกเลเยอร์ตามระยะ:</b> แยกท้องฟ้า ภูเขาไกล เนินกลาง พื้นหน้า และสิ่งของแต่ละชิ้น ทำให้แก้ไขและเปลี่ยนช่วงเวลาได้ง่าย</li>
+  <li><b>กำหนดขนาดภาพให้เหมาะกับงาน:</b> เช่น 1920 × 1080 พิกเซล (สัดส่วน 16:9) สำหรับหน้าจอ และความละเอียดสูงกว่าสำหรับงานพิมพ์</li>
+  <li><b>ใช้รูปทรงและแปรงช่วยสร้างงาน:</b> ใช้รูปทรงเรขาคณิตสร้างภูเขา เนินเขา และอาคาร ใช้แปรงสร้างพื้นผิวหญ้า เมฆ และควัน</li>
+  <li><b>ใช้ไล่ระดับสี (Gradient):</b> ทำท้องฟ้าและหมอกให้เปลี่ยนสีนุ่มนวล</li>
+  <li><b>ทำฉากต่อเนื่อง (Seamless/Tileable):</b> ออกแบบให้ขอบซ้ายและขวาตรงกัน เพื่อวนซ้ำในเกมโดยไม่เห็นรอยต่อ</li>
+  <li><b>พาราแลกซ์ (Parallax):</b> ให้ระยะหลังเลื่อนช้า ระยะหน้าเลื่อนเร็ว ภาพจึงดูมีความลึกเมื่อเคลื่อนที่</li>
+  <li><b>ส่งออกให้เหมาะสม:</b> PNG หรือ SVG แยกเลเยอร์สำหรับใช้ในเกม และ JPG สำหรับภาพนิ่ง พร้อมเก็บไฟล์ต้นฉบับแยกเลเยอร์ไว้แก้ไข</li>
+ </ul>
+</section>
+
+<section id="quiz" class="s3">
+ <h2><b>8</b>สรุปและทบทวน</h2>
+ <p>ฉากที่ดีเริ่มจากเข้าใจ <b>เรื่องราว</b> แบ่ง <b>ระยะภาพ</b> จัด <b>องค์ประกอบ</b> เลือก <b>สีและแสง</b> ให้สื่ออารมณ์ แล้วสร้างด้วยโปรแกรมโดย <b>แยกเลเยอร์</b> ลองตอบคำถามแล้วกดดูเฉลย</p>
+ <details><summary>1. ฉากช่วยเล่าเรื่องอย่างไร</summary><p>บอกสถานที่ เวลา อารมณ์ และเรื่องราวที่เกิดขึ้น</p></details>
+ <details><summary>2. ระยะภาพทั้ง 3 ระยะมีอะไรบ้าง</summary><p>ระยะหลัง ระยะกลาง และระยะหน้า</p></details>
+ <details><summary>3. ทำไมของที่อยู่ไกลจึงควรมีสีจางและอมฟ้า</summary><p>เพื่อให้เกิดความลึกตามหลักบรรยากาศ (Atmospheric Perspective)</p></details>
+ <details><summary>4. กฎสามส่วนช่วยอะไรในการจัดฉาก</summary><p>ช่วยวางจุดเด่นบนจุดตัดของเส้นแบ่ง 3 ส่วน ทำให้ภาพสมดุลและน่าดู</p></details>
+ <details><summary>5. ทำไมควรแยกเลเยอร์ฉากตามระยะภาพ</summary><p>เพื่อแก้ไขง่าย เปลี่ยนช่วงเวลาได้ และนำไปทำพาราแลกซ์ในเกม</p></details>
+ <div class="cta"><a class="btn" href="https://forms.gle/RLfQ1Q7Z4tbMZLj9A" target="_blank" rel="noopener noreferrer">แบบฝึกหัดประจำบท</a></div>
+</section>
+</main>
+
+<footer>ห้องเรียนครูวิมมี่ วิชาการออกแบบและสร้างองค์ประกอบกราฟิก</footer>
+<script>
+var T={day:{sky:'#8ecbff',sun:'#ffd54a',sx:320,sy:60,m1:'#7f9fd0',m2:'#4aa36a',t2:'#2e7d4f',g:'#2e7d4f',fg:'#1f5d3a',st:'none'},
+dusk:{sky:'#ff9a62',sun:'#ffcf5a',sx:290,sy:150,m1:'#a3689a',m2:'#6b4a7a',t2:'#4a3560',g:'#4a3560',fg:'#33264a',st:'none'},
+night:{sky:'#141a40',sun:'#f2f0ea',sx:90,sy:60,m1:'#2a3568',m2:'#1d2750',t2:'#141c3a',g:'#141c3a',fg:'#0c1228',st:''}};
+function $(i){return document.getElementById(i)}
+document.querySelectorAll('.ctl input').forEach(function(i){i.addEventListener('change',function(){$(i.dataset.l).style.display=i.checked?'':'none'})});
+document.querySelectorAll('#tm button').forEach(function(b){b.addEventListener('click',function(){
+var c=T[b.dataset.t];$('sky').setAttribute('fill',c.sky);$('sun').setAttribute('fill',c.sun);$('sun').setAttribute('cx',c.sx);$('sun').setAttribute('cy',c.sy);
+$('m1').setAttribute('fill',c.m1);$('m2').setAttribute('fill',c.m2);$('t2').setAttribute('fill',c.t2);$('g').setAttribute('fill',c.g);$('fg').setAttribute('fill',c.fg);$('stars').style.display=c.st;
+document.querySelectorAll('#tm button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+</script>
+</body>
+</html>
